@@ -1,0 +1,335 @@
+{
+ "asof": "2026-12-03",
+ "currencies": {
+  "USD": {
+   "name": "Americký dolar",
+   "cb": "Fed",
+   "rate": 3.875,
+   "rate_txt": "3,75–4,00 %",
+   "last": "16. 9. +25 bp; 28. 10. drženo (2 disenty pro zvýšení)",
+   "next": "9. 12. 2026",
+   "cpi": 3.7,
+   "cpi_txt": "3,7 % r/r (září); jádro 2,6 %. Říjen: +0,4 % m/m, jádro +0,3 % (r/r BLS nezveřejnil – chybí data za 10/2025)",
+   "gdp_txt": "Q3: +3,4 % anualizovaně (BEA, předběžný odhad), Q2 +2,2 %",
+   "un_txt": "4,2 % (září), NFP jen +29 tis.",
+   "news": "Fed (předseda Warsh) v hike cyklu kvůli energetickému šoku; trh plně oceňuje +25 bp 9. 12. (~9 % šance na +50 bp). DXY 3. 12. na 21měsíčním maximu (~105), 10letý výnos nad 5 %. Slabina: trh práce (NFP +29 tis., ADP za listopad jen +76 tis.); v pátek 4. 12. NFP.",
+   "s": {
+    "rates": 2,
+    "infl": 1,
+    "growth": 2,
+    "labor": -1,
+    "news": 1
+   },
+   "cotscore": 1,
+   "src": [
+    [
+     "BLS CPI",
+     "https://www.bls.gov/news.release/cpi.htm"
+    ],
+    [
+     "BLS Employment",
+     "https://www.bls.gov/news.release/empsit.nr0.htm"
+    ],
+    [
+     "BEA GDP Q3",
+     "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026/"
+    ],
+    [
+     "Fed FOMC",
+     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    ],
+    [
+     "Reuters: Dollar rallies (3. 12.)",
+     "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47E02S:0-dollar-rallies-on-us-growth-interest-rate-bets/"
+    ]
+   ]
+  },
+  "EUR": {
+   "name": "Euro",
+   "cb": "ECB",
+   "rate": 2.5,
+   "rate_txt": "2,50 % (depo)",
+   "last": "Zvýšení v červnu a září; 29. 10. drženo s jestřábím tónem",
+   "next": "17. 12. 2026",
+   "cpi": 3.7,
+   "cpi_txt": "3,7 % r/r (listopad, bleskový odhad; konsenzus 3,9 %) po 4,0 % v říjnu; jádro 2,4 % (z 2,6 %), energie +18,1 %, služby 3,1 %, m/m −0,6 %",
+   "gdp_txt": "Q3: +0,4 % q/q, +1,3 % r/r (Francie −0,1 %)",
+   "un_txt": "6,5 % (září), meziročně nahoru z 6,3 %",
+   "news": "Lagarde 30. 11. v EP: „měřený přístup“ zůstává vhodný, bez závazku k dráze sazeb, inflační rizika nahoru, růst 2026 nad zářijovou prognózou 0,9 %. Trh oceňuje depo 3,0 % do pol. 2027. Ale reálná sazba hluboko záporná (−1,5 %), energetický šok zhoršuje obchodní bilanci, riziko francouzského rozpočtu; EUR nejslabší vůči USD v listopadu.",
+   "s": {
+    "rates": 1,
+    "infl": 1,
+    "growth": 0,
+    "labor": -1,
+    "news": -1
+   },
+   "cotscore": -2,
+   "src": [
+    [
+     "Eurostat HICP flash 11/2026",
+     "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+    ],
+    [
+     "Eurostat GDP",
+     "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-13112026-ap"
+    ],
+    [
+     "ECB account Oct",
+     "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html"
+    ],
+    [
+     "ECB Lagarde EP 30. 11.",
+     "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html"
+    ]
+   ]
+  },
+  "GBP": {
+   "name": "Britská libra",
+   "cb": "BoE",
+   "rate": 4.0,
+   "rate_txt": "4,00 %",
+   "last": "5. 11. +25 bp (8–1, jeden člen chtěl +50 bp)",
+   "next": "17. 12. 2026",
+   "cpi": 3.6,
+   "cpi_txt": "3,6 % r/r (říjen); jádro 2,8 %, služby 3,7 %. BoE čeká ~5 % v pol. 2027",
+   "gdp_txt": "Q3: +0,7 % q/q (ONS), Q2 +0,5 %",
+   "un_txt": "4,6 % (3M do září), pokles z 4,7 %; mzdy 3,5 %",
+   "news": "První zvýšení BoE od 2023 — reakce na energii z Blízkého východu. Silný růst Q3. Riziko: slábnoucí trh práce (padající volná místa), pokles nezaměstnanosti zčásti statistický.",
+   "s": {
+    "rates": 2,
+    "infl": 1,
+    "growth": 2,
+    "labor": 0,
+    "news": 0
+   },
+   "cotscore": 1,
+   "src": [
+    [
+     "BoE Nov 2026",
+     "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+    ],
+    [
+     "ONS CPI",
+     "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"
+    ],
+    [
+     "ONS GDP Q3",
+     "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026"
+    ]
+   ]
+  },
+  "JPY": {
+   "name": "Japonský jen",
+   "cb": "BoJ",
+   "rate": 1.25,
+   "rate_txt": "1,25 %",
+   "last": "Zvýšení v červnu a září; 30. 10. drženo (8–1, Takata pro 1,5 %)",
+   "next": "17.–18. 12. 2026",
+   "cpi": 2.3,
+   "cpi_txt": "2,3 % r/r (říjen, celostátně); jádro 2,2 %, core-core 2,2 %. Tokio listopad: jádro 2,9 % (nejvýš za 16 měs., konec dotací na energie), core-core 2,5 %",
+   "gdp_txt": "Q3: −0,1 % anualizovaně (první pokles po 4 čtvrtletích), spotřeba −0,3 %",
+   "un_txt": "2,4 % (září)",
+   "news": "Ueda 30. 11. (Nagoja): BoJ rozhodne „vhodně“ i na příštím zasedání → OIS ~86 % šance na zvýšení na 1,50 % 18. 12. USD/JPY 2. 12. až 161,47 (4měsíční max.); MinFin Katajama varuje před „rozhodnými kroky“, 3. 12. on-line jednání s ministrem financí USA Bessentem → riziko (i koordinované) intervence. Proti: kontrakce HDP a nízká sazba → záporný úrokový diferenciál.",
+   "s": {
+    "rates": 1,
+    "infl": 0,
+    "growth": -2,
+    "labor": 1,
+    "news": 1
+   },
+   "cotscore": 2,
+   "src": [
+    [
+     "Stat. Bureau Japan – Tokyo CPI",
+     "https://www.stat.go.jp/english/data/cpi/"
+    ],
+    [
+     "Stat. Bureau Japan",
+     "https://www.stat.go.jp/english/"
+    ],
+    [
+     "BoJ",
+     "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+    ],
+    [
+     "CNBC Japan CPI",
+     "https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html"
+    ],
+    [
+     "Ueda 30. 11. (Yahoo/Reuters)",
+     "https://finance.yahoo.com/economy/policy/articles/boj-appropriate-rate-decision-including-012609942.html"
+    ],
+    [
+     "CNBC: yen 161 (2. 12.)",
+     "https://cnbc.com/amp/2026/12/02/dollar-yen-intervention-federal-reserve-forex.html"
+    ]
+   ]
+  },
+  "CHF": {
+   "name": "Švýcarský frank",
+   "cb": "SNB",
+   "rate": 0.0,
+   "rate_txt": "0,00 %",
+   "last": "24. 9. drženo; SNB připravena intervenovat na FX",
+   "next": "10. 12. 2026",
+   "cpi": 1.4,
+   "cpi_txt": "1,4 % r/r (listopad, BFS 2. 12.; dle očekávání) po 1,5 % v říjnu; m/m −0,3 %; jádro 0,6 % (z 0,5 %)",
+   "gdp_txt": "Q3: +0,2 % q/q (SECO flash; čekal se mírný pokles), Q2 +1,5 %. Prognóza SECO 2026: +1,7 %",
+   "un_txt": "3,0 % (říjen, SECO)",
+   "news": "Nejnižší sazba v G8 → nejhorší carry. Rostoucí diferenciál vůči Fed/ECB oslabuje frank; část analytiků (Lombard Odier) čeká zvýšení v prosinci — to je jen prognóza. Bezpečný přístav při eskalaci na Blízkém východě.",
+   "s": {
+    "rates": -1,
+    "infl": -1,
+    "growth": 1,
+    "labor": 1,
+    "news": 0
+   },
+   "cotscore": 1,
+   "src": [
+    [
+     "SNB Sept 2026",
+     "https://www.snb.ch/en/publications/communication/summaries/zus_20261022"
+    ],
+    [
+     "SECO prognóza",
+     "https://www.seco.admin.ch/dam/en/sd-web/X6yzd0TTpxsm/2026-2-forecast-economy-switzerland-SECO.pdf"
+    ],
+    [
+     "SECO GDP flash",
+     "https://www.seco.admin.ch/en/gdp-flash"
+    ],
+    [
+     "BFS CPI 11/2026",
+     "https://www.admin.ch/en/newnsb/ahdpI2kd9Lw7"
+    ]
+   ]
+  },
+  "CAD": {
+   "name": "Kanadský dolar",
+   "cb": "BoC",
+   "rate": 2.5,
+   "rate_txt": "2,50 %",
+   "last": "28. 10. +25 bp (první od 2023), otevřeno dalšímu",
+   "next": "9. 12. 2026",
+   "cpi": 3.1,
+   "cpi_txt": "3,1 % r/r (říjen); CPI-trim 1,8 %, CPI-median 2,0 % (měkké jádro)",
+   "gdp_txt": "Q3: +2,2 % anualizovaně (StatCan 30. 11.; konsenzus 1,5 %, BoC čekala 2 %), Q2 revidováno na +4,1 %. Září −0,3 % m/m (nejvíc od 12/2022), říjen předběžně +0,2 %",
+   "un_txt": "6,7 % (říjen), zaměstnanost −4,7 tis. po −68 tis. v září",
+   "news": "BoC zvyšuje kvůli energii, ale jádrová inflace je u cíle a trh práce se zhoršuje. Vysoká cena ropy podporuje obchodní bilanci (CAD jako komoditní měna). 2. 12.: Brent +4,8 % na ~95 USD po útoku Hútíů na saúdský plynový závod (v listopadu přitom −18 %).",
+   "s": {
+    "rates": 1,
+    "infl": 0,
+    "growth": 1,
+    "labor": -2,
+    "news": 1
+   },
+   "cotscore": 0,
+   "src": [
+    [
+     "StatCan CPI",
+     "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm"
+    ],
+    [
+     "StatCan LFS",
+     "https://www150.statcan.gc.ca/daily-quotidien/261106/dq261106a-eng.htm"
+    ],
+    [
+     "BoC MPR Oct",
+     "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/"
+    ],
+    [
+     "Q3 HDP (CTV/StatCan)",
+     "https://www.ctvnews.ca/business/article/economy-grew-22-annualized-in-q3-despite-september-decline-statcan/"
+    ]
+   ]
+  },
+  "AUD": {
+   "name": "Australský dolar",
+   "cb": "RBA",
+   "rate": 4.85,
+   "rate_txt": "4,85 %",
+   "last": "3. 11. +25 bp (5. zvýšení v roce, hlasování 6–3); vypuštěn výhled dalšího zvyšování",
+   "next": "8. 12. 2026",
+   "cpi": 4.9,
+   "cpi_txt": "4,9 % r/r (říjen, měsíční CPI); trimmed mean 3,8 %",
+   "gdp_txt": "Q3: +0,3 % q/q, +1,9 % r/r (ABS 2. 12.; čekalo se 0,5 % / 2,1 %). Slabá spotřeba domácností, čistý export −0,9 p. b.; investice firem +6,6 % (datová centra, energetika)",
+   "un_txt": "4,9 % (říjen) — nejvýš od 2021, −44 tis. pracovních míst",
+   "news": "Nejvyšší sazba v G8 (carry +), ale RBA pravděpodobně na vrcholu (split 6–3); po slabém HDP Q3 trh oceňuje ~97 % pauzu 8. 12. a další krok jako snížení v 2027. Trh práce praská (nezaměstnanost 4,9 %). Vysoká inflace + slabý růst = stagflační riziko.",
+   "s": {
+    "rates": 0,
+    "infl": 1,
+    "growth": 0,
+    "labor": -2,
+    "news": -1
+   },
+   "cotscore": -2,
+   "src": [
+    [
+     "RBA statement",
+     "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+    ],
+    [
+     "ABS CPI",
+     "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release"
+    ],
+    [
+     "ABS Labour Force",
+     "https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-rises-49"
+    ],
+    [
+     "ABS National Accounts Q3",
+     "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
+    ]
+   ]
+  },
+  "NZD": {
+   "name": "Novozélandský dolar",
+   "cb": "RBNZ",
+   "rate": 2.75,
+   "rate_txt": "2,75 %",
+   "last": "28. 10. překvapivě drženo (4–3), trh čekal +25 bp",
+   "next": "9. 12. 2026 (MPS)",
+   "cpi": 3.7,
+   "cpi_txt": "3,7 % r/r (Q3), nad cílovým pásmem 1–3 %",
+   "gdp_txt": "Q2: +0,2 % q/q, +1,7 % r/r (nejslabší ze srovnávaných)",
+   "un_txt": "5,7 % (Q3), roste z 5,6 %",
+   "news": "Holubičí překvapení RBNZ, zatímco ostatní CB zvyšují → zhoršující se úrokový diferenciál. Nejslabší růst a rostoucí nezaměstnanost.",
+   "s": {
+    "rates": -2,
+    "infl": 0,
+    "growth": -1,
+    "labor": -2,
+    "news": -1
+   },
+   "cotscore": -2,
+   "src": [
+    [
+     "Stats NZ CPI",
+     "https://www.stats.govt.nz/news/annual-inflation-at-3-7-percent-in-september-2026/"
+    ],
+    [
+     "Stats NZ GDP",
+     "https://www.stats.govt.nz/news/gdp-increases-0-2-percent-in-the-june-2026-quarter/"
+    ],
+    [
+     "RBNZ",
+     "https://www.rbnz.govt.nz/monetary-policy"
+    ]
+   ]
+  }
+ },
+ "changelog": [
+  "3. 12.: CHF – CPI za listopad 1,4 % r/r (z 1,5 %, dle odhadu), jádro 0,6 %; skóre beze změny před SNB 10. 12. USD – ADP jen +76 tis., přesto trh plně oceňuje hike Fedu 9. 12., DXY na 21měsíčním maximu. JPY – USD/JPY až 161,47, Katajama a Bessent dnes jednají (riziko intervence). NZD – část analytiků čeká 9. 12. zvýšení na 3,00 %. COT bez nového reportu (k 24. 11.), další v pátek 4. 12. ve 21:30. Žádný bias páru se nezměnil.",
+  "2. 12.: EUR – bleskový HICP za listopad 3,7 % (z 4,0 %, pod konsenzem 3,9 %), jádro 2,4 %; inflace stále vysoko nad cílem, skóre beze změny. AUD – HDP Q3 jen +0,3 % q/q / 1,9 % r/r (pod odhadem), trh oceňuje ~97 % pauzu RBA 8. 12.; skóre beze změny. Ropa: Brent +4,8 % (~95 USD) po útoku Hútíů na Saúdskou Arábii, USD/JPY nad 160. COT bez nového reportu (stále k 24. 11.), další v pátek 4. 12. Žádný bias páru se nezměnil.",
+  "1. 12.: Nový COT report (k 24. 11.): JPY net long +23 tis. na +140 tis., EUR kryje shorty (+20 tis., net −123 tis.), CAD +10 tis., CHF +4 tis.; GBP −4 tis., AUD −3 tis. (nový rekordní short −185 tis.). GBP COT skóre +1 → 0 (podíl longů klesl na 39 %) → GBP/JPY z „Fundament bullish“ na „Konflikt“ (COT bearish). Ostatní biasy beze změny.",
+  "1. 12.: CAD – HDP Q3 +2,2 % anualizovaně (nad konsenzus 1,5 %), ale září −0,3 % m/m; skóre beze změny. JPY – Ueda otevřel dveře zvýšení 18. 12. (OIS ~86 %), jen u 160. EUR – Lagarde: měřený přístup, rizika inflace nahoru. Skóre měn ani biasy párů se nezměnily.",
+  "30. 11.: Bez nových dat (ráno), přepočítáno. COT stále k 17. 11.; nový report dnes ve 21:30, kanadské HDP za Q3 dnes ve 14:30.",
+  "29. 11.: Bez nových dat (víkend), přepočítáno. COT stále k 17. 11.; nový report v pondělí 30. 11. ve 21:30, téhož dne i kanadské HDP za Q3.",
+  "28. 11.: JPY – tokijské jádrové CPI za listopad 2,9 % (nejvýš za 16 měsíců, kvůli konci dotací na energie; core-core zpomalilo na 2,5 %). Podporuje prosincové zvýšení BoJ, skóre beze změny. CAD – HDP za Q3 vyjde 30. 11. COT stále k 17. 11.; žádný bias se nezměnil.",
+  "27. 11.: Stažený HTML soubor si teď při otevření sám stáhne nejnovější COT z CFTC a přepočítá COT biasy. Fundamenty v něm zůstávají ze dne stažení.",
+  "27. 11.: CHF – doplněn Q3 HDP (SECO flash +0,2 % q/q, nad očekávání). Skóre beze změny. Jinak bez nových dat; COT report stále k 17. 11.",
+  "27. 11.: Přidán kalendář zasedání 8 centrálních bank a termíny COT reportů v čase ČR (SEČ/SELČ).",
+  "27. 11.: COT skóre se nově počítá automaticky pravidlem. CAD tím vychází +1 (dřív 0): spekulanti 13 týdnů kryjí shorty.",
+  "27. 11.: Nový COT report vyjde až v pondělí 30. 11. ve 21:30 (posun kvůli Díkůvzdání). Data jsou stále k 17. 11."
+ ]
+}

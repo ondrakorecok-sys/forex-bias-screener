@@ -1,0 +1,249 @@
+<title>Forex Bias Screener</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--mut:#5d6573;--line:#e2e5ea;--bull:#0f8a4f;--bullbg:#e3f5ec;--bear:#c0392b;--bearbg:#fbe7e5;--neu:#6b7280;--neubg:#eef0f3;--warn:#a16207;--warnbg:#fdf3d8;--acc:#2554c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--card:#171b21;--ink:#e7eaee;--mut:#99a1ad;--line:#2a3039;--bull:#3ccf87;--bullbg:#123222;--bear:#ff6b5e;--bearbg:#3a1714;--neu:#9aa3ae;--neubg:#232831;--warn:#f0b84a;--warnbg:#352a10;--acc:#7aa2ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1216;--card:#171b21;--ink:#e7eaee;--mut:#99a1ad;--line:#2a3039;--bull:#3ccf87;--bullbg:#123222;--bear:#ff6b5e;--bearbg:#3a1714;--neu:#9aa3ae;--neubg:#232831;--warn:#f0b84a;--warnbg:#352a10;--acc:#7aa2ff;color-scheme:dark}
+*{box-sizing:border-box}:root[data-theme=dark],:root:not([data-theme=light]){}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 10px}h3{margin:0;font-size:15px}
+.mut{color:var(--mut)}a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.Bullish,.sb{background:var(--bullbg);color:var(--bull)}.Bearish,.sr{background:var(--bearbg);color:var(--bear)}.Neutral,.sn{background:var(--neubg);color:var(--neu)}.sw{background:var(--warnbg);color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+tr:last-child td{border-bottom:0}td.n{text-align:right}
+.pos{color:var(--bull)}.neg{color:var(--bear)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filters button,.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:3px 10px;font-size:13px;margin-top:8px}.kv b{color:var(--mut);font-weight:500}
+.sc{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.sc span{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--neubg)}
+.warn{background:var(--warnbg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0}
+.hl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.hl .card{padding:10px 12px}.hl .p{font-size:18px;font-weight:700}
+svg.sp{display:block}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.search{display:flex;gap:8px;margin:18px 0 10px}
+.search input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-transform:uppercase}
+.search input:focus{outline:none;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.chips button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}
+.det{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin-bottom:6px}
+.det.dB{border-color:var(--bull)}.det.dR{border-color:var(--bear)}.det .mini{min-width:0}.ov{overflow-x:auto}
+.big{font-size:28px;font-weight:800;margin:0}.verdict{font-size:20px;font-weight:700;margin:4px 0 10px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.mini td,.mini th{padding:4px 8px;font-size:13px;position:static}
+.why{margin:10px 0 0;padding-left:18px}.why li{margin:3px 0}
+.cal{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.ev .d{font-weight:700;font-size:15px}.ev .cd{font-size:12px;color:var(--mut);text-align:right}.ev .nt{grid-column:1/3;font-size:12px;color:var(--mut)}
+.ev.soon{border-color:var(--warn);border-width:2px}.ev .cur{font-weight:800}
+.more{margin-top:8px}.chglog{margin-top:12px}
+</style><div class="wrap">
+<div class="top"><div><h1>Forex Bias Screener — 28 párů</h1>
+<div class="mut">Aktualizováno <b id="built"></b> · fundamenty k <span id="asof"></span> · COT (CFTC Legacy, Non-Commercials) k <span id="cotd"></span> · další COT: <span id="nextcot"></span> · <span id="livest"></span></div></div>
+<button class="tbtn" id="theme">◐ Motiv</button></div>
+
+<div class="warn"><b>Důležité:</b> Není to investiční doporučení. Skóre je pravidlová syntéza dat z oficiálních zdrojů (centrální banky, statistické úřady, CFTC) — ne předpověď ceny. Fundament a COT ukazují směr <i>tlaku</i> na týdny až měsíce; pro swing vstup vždy potvrď technikou (TradingView odkazy u párů). Kurzy nejsou součástí — sleduj je v TradingView. Data se aktualizují automaticky každý den ráno; stažený soubor si je při otevření sám načte z GitHubu.</div>
+
+<h2>Zasedání centrálních bank <span class="mut" style="font-size:13px;font-weight:400">· čas v ČR (SEČ/SELČ)</span></h2>
+<div class="cal" id="cal"></div>
+<div id="chg"></div>
+<h2>Vyhledávač páru</h2>
+<div class="search"><input id="q" placeholder="Napiš pár… např. EURUSD, gbp/jpy, aud" autocomplete="off" spellcheck="false"></div>
+<div class="chips" id="chips"></div>
+<div id="res"><p class="mut">Napiš 6 písmen páru (pořadí měn nevadí) nebo jen jednu měnu (3 písmena).</p></div>
+
+<h2>Jasný bias (fundament + COT ve shodě)</h2>
+<div class="hl" id="hl"></div>
+
+<h2>Screener 28 párů</h2>
+<div class="filters" id="flt"></div>
+<div class="tw"><table id="pt"><thead><tr>
+<th data-k="pair">Pár</th><th data-k="sig">Signál</th><th data-k="fd">Fund. skóre</th><th data-k="fb">Fund. bias</th><th data-k="cd">COT skóre</th><th data-k="cb">COT bias</th><th data-k="rd">Diferenciál sazeb</th><th data-k="rrd">Reálný dif.</th><th data-k="total">Celkem</th><th>Graf</th></tr></thead><tbody></tbody></table></div>
+<p class="mut" style="font-size:12px">Fund. skóre = skóre základní − kotované měny (±3 a víc = bias). COT skóre = rozdíl COT skóre měn (±2 a víc = bias). Diferenciál = rozdíl hlavních sazeb CB (p. b.), reálný = sazba − CPI. „Celkem“ = fund. + 2× COT (jen pro řazení). Klikni na hlavičku pro řazení.</p>
+
+<h2>Měny — fundamenty</h2>
+<div class="tw"><table id="ct"><thead><tr><th>Měna</th><th>Sazba</th><th>CPI</th><th>Reálná sazba</th><th>Sazby</th><th>Inflace</th><th>Růst</th><th>Trh práce</th><th>News</th><th>Σ</th><th>Fund. bias</th><th>COT bias</th></tr></thead><tbody></tbody></table></div>
+<div class="grid" id="cards" style="margin-top:12px"></div>
+
+<h2>COT — Non-Commercials (spekulanti)</h2>
+<div class="tw"><table id="cot"><thead><tr><th>Měna</th><th>Long</th><th>Short</th><th>Net</th><th>% long</th><th>Δ 1T</th><th>Δ 4T</th><th>Δ 13T</th><th>COT index 26T</th><th>COT index 3R</th><th>Net 26 týdnů</th><th>Výklad</th></tr></thead><tbody></tbody></table></div>
+<p class="mut" style="font-size:12px">COT skóre měny = pozice (≥60 % long +1, ≤40 % −1) + momentum (COT index 26T ≥80 +1, ≤20 −1). COT index = poloha aktuální net pozice v rozsahu min–max daného období (0 = nejvíc short, 100 = nejvíc long). Hodnoty pod 10 / nad 90 = extrém → riziko short-squeeze / výprodeje. USD = ICE US Dollar Index futures (malý trh; pro USD je důležitější, že spekulanti jsou short téměř všech ostatních měn). Data: <a href="https://publicreporting.cftc.gov/resource/6dca-aqww" target="_blank">CFTC Public Reporting</a>.</p>
+
+<h2>Klíčová rizika</h2>
+<div class="grid">
+<div class="card"><h3>Energetický šok / Blízký východ</h3><p class="mut">Konflikt zvedl ceny energie → globální cyklus zvyšování sazeb (Fed, BoE, BoC, RBA, ECB, BoJ, RBNZ). Eskalace = podpora USD, CHF, JPY a CAD; uklidnění a pokles ropy může rychle otočit „hawkish“ narativ.</p></div>
+<div class="card"><h3>Intervence v JPY</h3><p class="mut">USD/JPY kolem 159–160. Fundamentální skóre favorizuje USD (carry), ale spekulanti jsou masivně long JPY a MoF může intervenovat — u USD/JPY a GBP/JPY proto fundament a COT nesouhlasí. Naopak u párů slabé měny proti JPY (NZD/JPY, AUD/JPY) jdou fundament i COT stejným směrem.</p></div>
+<div class="card"><h3>Extrémní short v AUD, NZD, EUR</h3><p class="mut">COT index ≈ 0–7 (3R min). Trend je bearish, ale crowded trade = riziko ostrého short-squeeze při pozitivním překvapení (např. jestřábí RBNZ 9. 12.). Neotvírej nové shorty do čerstvého extrému bez technického potvrzení.</p></div>
+</div>
+
+<h2>Metodika skórování</h2>
+<div class="card mut">Každá měna dostává −2 až +2 v pěti kategoriích: <b>Sazby</b> (úroveň a směr politiky CB, jestřábí/holubičí tón), <b>Inflace</b> (tlak na další zvyšování vůči cíli), <b>Růst</b> (HDP), <b>Trh práce</b> (nezaměstnanost, zaměstnanost), <b>News</b> (sentiment, obchodní bilance, rizika). Součet ≥ +3 = Bullish, ≤ −3 = Bearish. COT skóre měny −2…+2 se počítá automaticky: % long (≥60 → +1, ≤40 → −1) + momentum COT index 26T (≥80 → +1, ≤20 → −1). Pár = základní − kotovaná měna. <b>Strong</b> signál = fundament i COT ukazují stejným směrem. Skóre kategorie jsou úsudek nad daty — data jsou v kartách měn, takže si je můžeš přehodnotit.</div>
+
+<h2>Zdroje</h2><div class="card" id="srcs"></div>
+</div>
+<script>
+const D=__DATA__;
+const LIVE={state:'saved'};
+async function liveCot(D){
+ const M={'EURO FX':'EUR','BRITISH POUND':'GBP','JAPANESE YEN':'JPY','SWISS FRANC':'CHF','CANADIAN DOLLAR':'CAD','AUSTRALIAN DOLLAR':'AUD','NZ DOLLAR':'NZD','USD INDEX':'USD'};
+ const from=new Date(Date.now()-3*365.25*864e5).toISOString().slice(0,10);
+ const qs=new URLSearchParams({'$select':'market_and_exchange_names,report_date_as_yyyy_mm_dd,noncomm_positions_long_all,noncomm_positions_short_all','$where':`cftc_contract_market_code in('099741','096742','232741','112741','097741','092741','090741','098662') AND report_date_as_yyyy_mm_dd>'${from}'`,'$order':'report_date_as_yyyy_mm_dd DESC','$limit':'5000'});
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
+ try{
+  const r=await fetch('https://publicreporting.cftc.gov/resource/6dca-aqww.json?'+qs,{signal:ac.signal});clearTimeout(to);
+  if(!r.ok)throw new Error(r.status);const raw=await r.json();
+  const cot={};
+  for(const [k,c] of Object.entries(M)){
+   const rows=raw.filter(x=>x.market_and_exchange_names.startsWith(k)).sort((a,b)=>a.report_date_as_yyyy_mm_dd<b.report_date_as_yyyy_mm_dd?-1:1);
+   if(rows.length<30)throw new Error('málo dat '+c);
+   const nets=rows.map(x=>+x.noncomm_positions_long_all - +x.noncomm_positions_short_all),n=nets.length,last=nets[n-1];
+   const L=rows[n-1],l=+L.noncomm_positions_long_all,s=+L.noncomm_positions_short_all;
+   const idx=w=>{const a=nets.slice(-w),mn=Math.min(...a),mx=Math.max(...a);return mx>mn?Math.round(100*(last-mn)/(mx-mn)):50};
+   const t={date:L.report_date_as_yyyy_mm_dd.slice(0,10),long:l,short:s,net:last,pct_long:Math.round(1000*l/(l+s))/10,chg1:last-nets[n-2],chg4:last-nets[n-5],chg13:last-nets[n-14],idx26:idx(26),idx156:idx(156),hist:nets.slice(-26)};
+   const pos=t.pct_long>=60?1:t.pct_long<=40?-1:0,mom=t.idx26>=80?1:t.idx26<=20?-1:0;
+   t.score=Math.max(-2,Math.min(2,pos+mom));
+   const momt=mom>0?'spekulanti přidávají long / kryjí shorty':mom<0?'spekulanti přidávají shorty / zavírají longy':'bez výrazného momenta';
+   t.interp=`${t.net>0?'net long':'net short'} ${(t.net>0?'+':'')+t.net.toLocaleString('cs-CZ')} (${t.pct_long} % long); 26T: ${momt}.${(t.idx156<=10||t.idx156>=90)?' Extrém 3R → riziko obratu.':''}`;
+   cot[c]=t;
+  }
+  const lab=(x,th)=>x>=th?'Bullish':x<=-th?'Bearish':'Neutral';
+  for(const k in D.C){D.C[k].cot=cot[k];D.C[k].cotscore=cot[k].score;D.C[k].cbias=lab(cot[k].score,1)}
+  for(const p of D.P){const B=D.C[p.b],Q=D.C[p.q];p.cd=B.cotscore-Q.cotscore;p.cb=lab(p.cd,2);
+   p.sig=(p.fb===p.cb&&p.fb!=='Neutral')?'STRONG '+p.fb.toUpperCase():(p.fb!=='Neutral'&&p.cb==='Neutral')?'Fundament '+p.fb.toLowerCase():(p.cb!=='Neutral'&&p.fb==='Neutral')?'Jen COT '+p.cb.toLowerCase():(p.fb!=='Neutral')?'Konflikt':'Bez biasu';
+   p.total=p.fd+2*p.cd}
+  LIVE.state='live';
+ }catch(e){clearTimeout(to);LIVE.state='saved';LIVE.err=String(e&&e.message||e)}
+}
+const REMOTE='https://ondrakorecok-sys.github.io/forex-bias-screener/data.json';
+async function remoteData(D){
+ const url=location.hostname.endsWith('github.io')?'data.json':REMOTE;
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
+ try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;const R=await r.json();
+  if(R&&R.C&&R.P&&(!D.built_iso||R.built_iso>=D.built_iso)){for(const k of Object.keys(R))D[k]=R[k];LIVE.remote=true}}catch(e){clearTimeout(to)}
+}
+(async()=>{const st=document.getElementById('livest');if(st)st.textContent='načítám aktuální data…';await remoteData(D);await liveCot(D);D.meet=D.meet.filter(m=>new Date(m.iso)>new Date()-36e5*2);D.cotrel=D.cotrel.filter(r=>new Date(r.iso)>new Date());main()})();
+function main(){
+const st=document.getElementById('livest');if(st){st.innerHTML=(LIVE.remote?'<span class="tag sb">Fundamenty aktuální (GitHub)</span> ':'<span class="tag sn">Fundamenty ze souboru</span> ')+(LIVE.state==='live'?'<span class="tag sb">COT živě z CFTC</span>':'<span class="tag sn">COT uložený při aktualizaci</span>')}
+
+const C=D.C,P=D.P,fmt=n=>n.toLocaleString('cs-CZ'),sg=n=>(n>0?'+':'')+n;
+const cls=x=>x>0?'pos':x<0?'neg':'';
+document.getElementById('cotd').textContent=C.USD.cot.date.split('-').reverse().join('. ');
+document.getElementById('built').textContent=D.built;document.getElementById('asof').textContent=D.asof.split('-').reverse().join('. ');
+document.getElementById('nextcot').textContent=D.cotrel.length?`${D.cotrel[0].date} ve ${D.cotrel[0].time}`:'—';
+const dleft=iso=>{const ms=new Date(iso)-new Date();if(ms<0)return 'proběhlo';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d?`za ${d} d ${h} h`:`za ${h} h ${Math.floor(ms%36e5/6e4)} min`};
+function calItem(m){const c=C[m.cur];return `<div class="ev ${m.days<=3?'soon':''}"><span class="cur">${m.cur} · ${m.cb}</span><span class="cd">${dleft(m.iso)}</span>
+<span class="d">${m.date}</span><span style="text-align:right"><b>${m.approx?'~':''}${m.time}</b></span>
+<span class="nt">Sazba ${c.rate_txt} · fund. <span class="tag ${c.fbias}">${c.fbias}</span>${m.note?'<br>'+m.note:''}${m.ver?'':' <i>(termín z kalendářů – ověř)</i>'}</span></div>`}
+const first=[],seen=new Set();D.meet.forEach(m=>{if(!seen.has(m.cb)){seen.add(m.cb);first.push(m)}});
+const rest=D.meet.filter(m=>!first.includes(m));
+document.getElementById('cal').innerHTML=first.map(calItem).join('')+
+ D.cotrel.slice(0,1).map(r=>`<div class="ev"><span class="cur">COT · CFTC</span><span class="cd">${dleft(r.iso)}</span><span class="d">${r.date}</span><span style="text-align:right"><b>${r.time}</b></span><span class="nt">Nový report pozic (data k úterý). Další: ${D.cotrel.slice(1).map(x=>x.date).join(', ')}</span></div>`).join('');
+document.getElementById('chg').innerHTML=(rest.length?`<details class="more"><summary class="mut">Další termíny (${rest.length})</summary><div class="cal" style="margin-top:8px">${rest.map(calItem).join('')}</div></details>`:'')+
+ (D.changelog.length?`<div class="card chglog"><b>Co je nového</b><ul class="why">${D.changelog.slice(0,8).map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
+const sigCls=s=>s.includes('BULL')?'sb':s.includes('BEAR')?'sr':s.startsWith('Fund')||s.startsWith('Jen')?'sw':'sn';
+const tv=p=>'https://www.tradingview.com/chart/?symbol=FX:'+p;
+// highlights
+const strong=P.filter(p=>p.sig.startsWith('STRONG')).sort((a,b)=>Math.abs(b.total)-Math.abs(a.total));
+document.getElementById('hl').innerHTML=strong.map(p=>`<a class="card" href="${tv(p.pair)}" target="_blank" style="text-decoration:none;color:inherit"><div class="p">${p.pair.slice(0,3)}/${p.pair.slice(3)}</div><span class="tag ${p.fb}">${p.fb}</span> <span class="mut" style="font-size:12px">F ${sg(p.fd)} · COT ${sg(p.cd)} · Δr ${sg(p.rd)}</span></a>`).join('');
+// screener
+const F=[['all','Vše'],['STRONG','Jasný bias'],['STRONG BULLISH','Strong bullish'],['STRONG BEARISH','Strong bearish'],['Fundament','Jen fundament'],['Jen COT','Jen COT'],['Bez','Bez biasu']];
+let cur='all',sk='total',sd=-1;
+const flt=document.getElementById('flt');
+flt.innerHTML=F.map(([k,l])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${l}</button>`).join('');
+flt.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;flt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+document.querySelectorAll('#pt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sd=(sk===k)?-sd:-1;sk=k;draw()});
+function draw(){let r=P.filter(p=>cur=='all'||p.sig.startsWith(cur));
+ r.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk=='total'){x=Math.abs(x);y=Math.abs(y)}return (x>y?1:x<y?-1:0)*sd});
+ document.querySelector('#pt tbody').innerHTML=r.map(p=>`<tr><td><b>${p.pair.slice(0,3)}/${p.pair.slice(3)}</b></td><td><span class="tag ${sigCls(p.sig)}">${p.sig}</span></td><td class="n ${cls(p.fd)}">${sg(p.fd)}</td><td><span class="tag ${p.fb}">${p.fb}</span></td><td class="n ${cls(p.cd)}">${sg(p.cd)}</td><td><span class="tag ${p.cb}">${p.cb}</span></td><td class="n ${cls(p.rd)}">${sg(+p.rd.toFixed(3))} pb</td><td class="n ${cls(p.rrd)}">${sg(+p.rrd.toFixed(2))}</td><td class="n ${cls(p.total)}"><b>${sg(p.total)}</b></td><td><a href="${tv(p.pair)}" target="_blank">TradingView ↗</a></td></tr>`).join('')}
+draw();
+// currency table + cards
+const K=['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD'],num=x=>x.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.querySelector('#ct tbody').innerHTML=K.map(k=>{const c=C[k];return `<tr><td><b>${k}</b> <span class="mut">${c.cb}</span></td><td>${c.rate_txt}</td><td>${num(c.cpi)} %</td><td class="${cls(c.real)}">${sg(+c.real.toFixed(2))} %</td>${['rates','infl','growth','labor','news'].map(x=>`<td class="n ${cls(c.s[x])}">${sg(c.s[x])}</td>`).join('')}<td class="n ${cls(c.fs)}"><b>${sg(c.fs)}</b></td><td><span class="tag ${c.fbias}">${c.fbias}</span></td><td><span class="tag ${c.cbias}">${c.cbias}</span></td></tr>`}).join('');
+document.getElementById('cards').innerHTML=K.map(k=>{const c=C[k];return `<div class="card"><div class="top"><h3>${k} · ${c.name}</h3><span class="tag ${c.fbias}">${c.fbias} ${sg(c.fs)}</span></div>
+<div class="kv"><b>${c.cb}</b><span>${c.rate_txt} — ${c.last}</span><b>Další</b><span>${c.next}</span><b>Inflace</b><span>${c.cpi_txt}</span><b>HDP</b><span>${c.gdp_txt}</span><b>Nezam.</b><span>${c.un_txt}</span><b>News</b><span>${c.news}</span></div>
+<div class="sc">${c.src.map(s=>`<a href="${s[1]}" target="_blank">${s[0]}</a>`).join(' · ')}</div></div>`}).join('');
+// COT
+function spark(h){const w=120,ht=30,mn=Math.min(...h,0),mx=Math.max(...h,0),y=v=>ht-2-(v-mn)/(mx-mn||1)*(ht-4);const pts=h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${y(v).toFixed(1)}`).join(' ');const col=h[h.length-1]>=0?'var(--bull)':'var(--bear)';return `<svg class="sp" width="${w}" height="${ht}"><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><polyline fill="none" stroke="${col}" stroke-width="1.6" points="${pts}"/></svg>`}
+const interp0={USD:'Malý net long, stabilní. Implicitně spekulanti long USD proti AUD/NZD/EUR.',EUR:'Velký net short, prohlubuje se (−84 tis. za 13T). Extrém 3R → bearish trend, riziko squeeze.',GBP:'Net short, ale prudké krytí (+48 tis. za 4T, index 26T = 100). Momentum bullish.',JPY:'Silný net long, +169 tis. za 13T. Spekulanti sázejí na BoJ/intervenci.',CHF:'Mírný net short, krytí shortů, index 3R = 90. Mírně bullish.',CAD:'Net short, ale masivní krytí (+113 tis. za 13T); poslední týden opět −12 tis. Neutral.',AUD:'Rekordní net short (index 0/0), dál přidávají. Silně bearish, ale extrémně přeplněné.',NZD:'Jen 18 % long, extrém 3R. Silně bearish, přeplněné.'};
+document.querySelector('#cot tbody').innerHTML=K.map(k=>{const t=C[k].cot;const ix=v=>`<span class="${v<=10?'neg':v>=90?'pos':''}">${v}</span>`;return `<tr><td><b>${k}</b></td><td class="n">${fmt(t.long)}</td><td class="n">${fmt(t.short)}</td><td class="n ${cls(t.net)}"><b>${fmt(t.net)}</b></td><td class="n">${t.pct_long} %</td><td class="n ${cls(t.chg1)}">${sg(fmt(t.chg1))}</td><td class="n ${cls(t.chg4)}">${sg(fmt(t.chg4))}</td><td class="n ${cls(t.chg13)}">${sg(fmt(t.chg13))}</td><td class="n">${ix(t.idx26)}</td><td class="n">${ix(t.idx156)}</td><td>${spark(t.hist)}</td><td style="white-space:normal;min-width:260px">${C[k].cot.interp} <span class="tag ${C[k].cbias}">${C[k].cbias}</span></td></tr>`}).join('');
+// sources
+const all=[['CFTC Commitments of Traders (Legacy, Futures Only)','https://publicreporting.cftc.gov/resource/6dca-aqww']];K.forEach(k=>C[k].src.forEach(s=>all.push([k+' — '+s[0],s[1]])));
+document.getElementById('srcs').innerHTML=all.map(s=>`<div><a href="${s[1]}" target="_blank">${s[0]}</a></div>`).join('');
+
+// ===== vyhledávač =====
+const CATS=[['rates','Sazby / CB'],['infl','Inflace'],['growth','HDP'],['labor','Trh práce'],['news','News'],];
+const q=document.getElementById('q'),res=document.getElementById('res');
+document.getElementById('chips').innerHTML=P.map(p=>`<button data-p="${p.pair}">${p.pair}</button>`).join('');
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.p;run()};
+function verdictText(p,inv){
+ const dir=p.sig.startsWith('STRONG')?p.fb:null;
+ if(!dir){ if(p.sig.startsWith('Fund'))return ['Jen fundamentální '+p.fb.toLowerCase()+' bias','sw'];
+   if(p.sig.startsWith('Jen'))return ['Jen COT '+p.cb.toLowerCase()+' bias','sw'];
+   if(p.sig=='Konflikt')return ['Konflikt fundament × COT','sw'];
+   return ['Bez jasného biasu','sn'];}
+ return ['JASNÝ '+dir.toUpperCase()+' BIAS',dir=='Bullish'?'sb':'sr'];
+}
+function invBias(b){return b=='Bullish'?'Bearish':b=='Bearish'?'Bullish':'Neutral'}
+function showPair(p,inv){
+ const b=inv?p.q:p.b,qq=inv?p.b:p.q,k=inv?-1:1,cb=C[b],cq=C[qq];
+ const fd=k*p.fd,cd=k*p.cd,rd=+(k*p.rd).toFixed(3),rrd=+(k*p.rrd).toFixed(2);
+ const fb=inv?invBias(p.fb):p.fb,cob=inv?invBias(p.cb):p.cb;
+ const sig=p.sig.startsWith('STRONG')?'STRONG '+fb.toUpperCase():p.sig.startsWith('Fund')?'Fundament '+fb.toLowerCase():p.sig.startsWith('Jen')?'Jen COT '+cob.toLowerCase():p.sig;
+ const [vt,vc]=verdictText({sig,fb,cb:cob},inv);
+ const why=[];
+ why.push(`<b>${b}</b>: ${cb.fbias.toLowerCase()} fundament (${sg(cb.fs)}) — ${cb.news}`);
+ why.push(`<b>${qq}</b>: ${cq.fbias.toLowerCase()} fundament (${sg(cq.fs)}) — ${cq.news}`);
+ why.push(`Diferenciál sazeb ${sg(rd)} p. b. (${cb.cb} ${cb.rate_txt} vs ${cq.cb} ${cq.rate_txt}); reálný ${sg(rrd)} p. b. → carry ${rd>0?'ve prospěch '+b:rd<0?'ve prospěch '+qq:'neutrální'}.`);
+ why.push(`COT: ${b} ${cb.cbias.toLowerCase()} (net ${fmt(cb.cot.net)}, index 3R ${cb.cot.idx156}) vs ${qq} ${cq.cbias.toLowerCase()} (net ${fmt(cq.cot.net)}, index 3R ${cq.cot.idx156}).`);
+ const ext=[b,qq].filter(x=>C[x].cot.idx156<=10||C[x].cot.idx156>=90);
+ if(ext.length)why.push(`<span class="neg">⚠ Extrémní COT pozice u ${ext.join(' a ')} — riziko prudkého obratu (squeeze).</span>`);
+ if([b,qq].includes('JPY'))why.push('<span class="neg">⚠ JPY: riziko intervence MoF (USD/JPY ~159–160) a možné zvýšení BoJ 18.–19. 12.</span>');
+ why.push(`Nejbližší rozhodnutí: ${cb.cb} ${cb.next}, ${cq.cb} ${cq.next}.`);
+ const sym=b+qq,real=inv?p.pair:sym;
+ res.innerHTML=`<div class="det ${sig.startsWith('STRONG')?(fb=='Bullish'?'dB':'dR'):''}">
+ <div class="top"><div><p class="big">${b}/${qq}</p>${inv?`<div class="mut" style="font-size:12px">Standardní kotace je ${p.b}/${p.q} — zobrazeno obráceně, jak jsi napsal.</div>`:''}</div>
+ <a class="tbtn" href="https://www.tradingview.com/chart/?symbol=FX:${real}" target="_blank" style="text-decoration:none">Graf ${real} v TradingView ↗</a></div>
+ <div class="verdict"><span class="tag ${vc}" style="font-size:16px;padding:4px 12px">${vt}</span></div>
+ <div class="cols">
+ <div class="ov"><table class="mini"><tr><th></th><th>${b}</th><th>${qq}</th><th>Rozdíl</th></tr>
+ ${CATS.map(([c,l])=>{const d=cb.s[c]-cq.s[c];return `<tr><td>${l}</td><td class="${cls(cb.s[c])}">${sg(cb.s[c])}</td><td class="${cls(cq.s[c])}">${sg(cq.s[c])}</td><td class="${cls(d)}"><b>${sg(d)}</b></td></tr>`}).join('')}
+ <tr><td><b>Fundament Σ</b></td><td><b>${sg(cb.fs)}</b></td><td><b>${sg(cq.fs)}</b></td><td class="${cls(fd)}"><b>${sg(fd)}</b> <span class="tag ${fb}">${fb}</span></td></tr>
+ <tr><td><b>COT</b></td><td>${sg(cb.cotscore)}</td><td>${sg(cq.cotscore)}</td><td class="${cls(cd)}"><b>${sg(cd)}</b> <span class="tag ${cob}">${cob}</span></td></tr></table></div>
+ <div class="ov"><table class="mini"><tr><th></th><th>${b}</th><th>${qq}</th></tr>
+ <tr><td>Sazba</td><td>${cb.rate_txt}</td><td>${cq.rate_txt}</td></tr>
+ <tr><td>CPI</td><td>${num(cb.cpi)} %</td><td>${num(cq.cpi)} %</td></tr>
+ <tr><td>Reálná sazba</td><td class="${cls(cb.real)}">${sg(+cb.real.toFixed(2))}</td><td class="${cls(cq.real)}">${sg(+cq.real.toFixed(2))}</td></tr>
+ <tr><td>COT net</td><td class="${cls(cb.cot.net)}">${fmt(cb.cot.net)}</td><td class="${cls(cq.cot.net)}">${fmt(cq.cot.net)}</td></tr>
+ <tr><td>COT Δ 4T</td><td class="${cls(cb.cot.chg4)}">${sg(fmt(cb.cot.chg4))}</td><td class="${cls(cq.cot.chg4)}">${sg(fmt(cq.cot.chg4))}</td></tr>
+ <tr><td>COT index 3R</td><td>${cb.cot.idx156}</td><td>${cq.cot.idx156}</td></tr>
+ <tr><td>Net 26T</td><td>${spark(cb.cot.hist)}</td><td>${spark(cq.cot.hist)}</td></tr></table></div></div>
+ <ul class="why">${why.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function run(){
+ const s=q.value.toUpperCase().replace(/[^A-Z]/g,'');
+ if(!s){res.innerHTML='<p class="mut">Napiš 6 písmen páru (pořadí měn nevadí) nebo jen jednu měnu (3 písmena).</p>';return}
+ if(s.length===6){const a=s.slice(0,3),z=s.slice(3);
+   let p=P.find(x=>x.pair===a+z);if(p)return showPair(p,false);
+   p=P.find(x=>x.pair===z+a);if(p)return showPair(p,true);
+   res.innerHTML=`<p class="neg">Pár ${a}/${z} není mezi 28 sledovanými páry (USD EUR GBP JPY CHF CAD AUD NZD).</p>`;return}
+ const m=P.filter(x=>x.pair.includes(s)||(s.length>=3&&x.pair.startsWith(s.slice(0,3))&&x.pair.slice(3).startsWith(s.slice(3))));
+ if(!m.length){res.innerHTML=`<p class="neg">Nic nenalezeno pro „${s}“.</p>`;return}
+ if(m.length===1)return showPair(m[0],false);
+ const cur3=s.length===3&&C[s]?C[s]:null;
+ res.innerHTML=(cur3?`<div class="card" style="margin-bottom:8px"><b>${s}</b> — fundament <span class="tag ${cur3.fbias}">${cur3.fbias} ${sg(cur3.fs)}</span> · COT <span class="tag ${cur3.cbias}">${cur3.cbias}</span> · ${cur3.cb} ${cur3.rate_txt}</div>`:'')+
+  `<div class="tw"><table><tbody>${m.sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(p=>`<tr style="cursor:pointer" data-p="${p.pair}"><td><b>${p.pair.slice(0,3)}/${p.pair.slice(3)}</b></td><td><span class="tag ${sigCls(p.sig)}">${p.sig}</span></td><td class="n ${cls(p.fd)}">F ${sg(p.fd)}</td><td class="n ${cls(p.cd)}">COT ${sg(p.cd)}</td><td class="mut">detail →</td></tr>`).join('')}</tbody></table></div>`;
+ res.querySelectorAll('tr[data-p]').forEach(r=>r.onclick=()=>{q.value=r.dataset.p;run()});
+}
+q.addEventListener('input',run);
+try{const h=decodeURIComponent(location.hash.slice(1));if(h){q.value=h;run()}}catch(e){}
+
+// theme
+document.getElementById('theme').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme: dark)').matches;const t=r.dataset.theme||(d?'dark':'light');r.dataset.theme=t=='dark'?'light':'dark'};
+}
+</script>
