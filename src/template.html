@@ -120,7 +120,7 @@ async function liveCot(D){
   LIVE.state='live';
  }catch(e){clearTimeout(to);LIVE.state='saved';LIVE.err=String(e&&e.message||e)}
 }
-const REMOTE='https://ondrakorecok-sys.github.io/forex-bias-screener/data.json';
+const REMOTE='https://raw.githubusercontent.com/ondrakorecok-sys/forex-bias-screener/main/data.json';
 async function remoteData(D){
  const url=location.hostname.endsWith('github.io')?'data.json':REMOTE;
  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
