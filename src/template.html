@@ -42,7 +42,7 @@ svg.sp{display:block}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
 .ev .d{font-weight:700;font-size:15px}.ev .cd{font-size:12px;color:var(--mut);text-align:right}.ev .nt{grid-column:1/3;font-size:12px;color:var(--mut)}
 .ev.soon{border-color:var(--warn);border-width:2px}.ev .cur{font-weight:800}
-.more{margin-top:8px}.chglog{margin-top:12px}
+.sum{border-left:4px solid var(--acc);margin-top:14px}.sum b{display:block;margin-bottom:4px}.more{margin-top:8px}.chglog{margin-top:12px}
 </style><div class="wrap">
 <div class="top"><div><h1>Forex Bias Screener — 28 párů</h1>
 <div class="mut">Aktualizováno <b id="built"></b> · fundamenty k <span id="asof"></span> · COT (CFTC Legacy, Non-Commercials) k <span id="cotd"></span> · další COT: <span id="nextcot"></span> · <span id="livest"></span></div></div>
@@ -50,6 +50,7 @@ svg.sp{display:block}
 
 <div class="warn"><b>Důležité:</b> Není to investiční doporučení. Skóre je pravidlová syntéza dat z oficiálních zdrojů (centrální banky, statistické úřady, CFTC) — ne předpověď ceny. Fundament a COT ukazují směr <i>tlaku</i> na týdny až měsíce; pro swing vstup vždy potvrď technikou (TradingView odkazy u párů). Kurzy nejsou součástí — sleduj je v TradingView. Data se aktualizují automaticky každý den ráno; stažený soubor si je při otevření sám načte z GitHubu.</div>
 
+<div class="card sum" id="sum" hidden></div>
 <h2>Zasedání centrálních bank <span class="mut" style="font-size:13px;font-weight:400">· čas v ČR (SEČ/SELČ)</span></h2>
 <div class="cal" id="cal"></div>
 <div id="chg"></div>
@@ -75,12 +76,8 @@ svg.sp{display:block}
 <div class="tw"><table id="cot"><thead><tr><th>Měna</th><th>Long</th><th>Short</th><th>Net</th><th>% long</th><th>Δ 1T</th><th>Δ 4T</th><th>Δ 13T</th><th>COT index 26T</th><th>COT index 3R</th><th>Net 26 týdnů</th><th>Výklad</th></tr></thead><tbody></tbody></table></div>
 <p class="mut" style="font-size:12px">COT skóre měny = pozice (≥60 % long +1, ≤40 % −1) + momentum (COT index 26T ≥80 +1, ≤20 −1). COT index = poloha aktuální net pozice v rozsahu min–max daného období (0 = nejvíc short, 100 = nejvíc long). Hodnoty pod 10 / nad 90 = extrém → riziko short-squeeze / výprodeje. USD = ICE US Dollar Index futures (malý trh; pro USD je důležitější, že spekulanti jsou short téměř všech ostatních měn). Data: <a href="https://publicreporting.cftc.gov/resource/6dca-aqww" target="_blank">CFTC Public Reporting</a>.</p>
 
-<h2>Klíčová rizika</h2>
-<div class="grid">
-<div class="card"><h3>Energetický šok / Blízký východ</h3><p class="mut">Konflikt zvedl ceny energie → globální cyklus zvyšování sazeb (Fed, BoE, BoC, RBA, ECB, BoJ, RBNZ). Eskalace = podpora USD, CHF, JPY a CAD; uklidnění a pokles ropy může rychle otočit „hawkish“ narativ.</p></div>
-<div class="card"><h3>Intervence v JPY</h3><p class="mut">USD/JPY kolem 159–160. Fundamentální skóre favorizuje USD (carry), ale spekulanti jsou masivně long JPY a MoF může intervenovat — u USD/JPY a GBP/JPY proto fundament a COT nesouhlasí. Naopak u párů slabé měny proti JPY (NZD/JPY, AUD/JPY) jdou fundament i COT stejným směrem.</p></div>
-<div class="card"><h3>Extrémní short v AUD, NZD, EUR</h3><p class="mut">COT index ≈ 0–7 (3R min). Trend je bearish, ale crowded trade = riziko ostrého short-squeeze při pozitivním překvapení (např. jestřábí RBNZ 9. 12.). Neotvírej nové shorty do čerstvého extrému bez technického potvrzení.</p></div>
-</div>
+<h2>Klíčová rizika <span class="mut" style="font-size:13px;font-weight:400">· aktualizováno denně</span></h2>
+<div class="grid" id="risks"></div>
 
 <h2>Metodika skórování</h2>
 <div class="card mut">Každá měna dostává −2 až +2 v pěti kategoriích: <b>Sazby</b> (úroveň a směr politiky CB, jestřábí/holubičí tón), <b>Inflace</b> (tlak na další zvyšování vůči cíli), <b>Růst</b> (HDP), <b>Trh práce</b> (nezaměstnanost, zaměstnanost), <b>News</b> (sentiment, obchodní bilance, rizika). Součet ≥ +3 = Bullish, ≤ −3 = Bearish. COT skóre měny −2…+2 se počítá automaticky: % long (≥60 → +1, ≤40 → −1) + momentum COT index 26T (≥80 → +1, ≤20 → −1). Pár = základní − kotovaná měna. <b>Strong</b> signál = fundament i COT ukazují stejným směrem. Skóre kategorie jsou úsudek nad daty — data jsou v kartách měn, takže si je můžeš přehodnotit.</div>
@@ -243,6 +240,8 @@ function run(){
 q.addEventListener('input',run);
 try{const h=decodeURIComponent(location.hash.slice(1));if(h){q.value=h;run()}}catch(e){}
 
+const sumEl=document.getElementById('sum');if(D.summary){sumEl.innerHTML=`<b>Dnešní shrnutí (${D.asof.split('-').reverse().join('. ')})</b>${D.summary}`;sumEl.hidden=false}
+document.getElementById('risks').innerHTML=(D.risks||[]).map(r=>`<div class="card"><h3>${r.title}</h3><p class="mut">${r.text}</p></div>`).join('')||'<p class="mut">Bez aktuálních rizik.</p>';
 // theme
 document.getElementById('theme').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme: dark)').matches;const t=r.dataset.theme||(d?'dark':'light');r.dataset.theme=t=='dark'?'light':'dark'};
 }

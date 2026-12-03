@@ -331,5 +331,24 @@
   "27. 11.: Přidán kalendář zasedání 8 centrálních bank a termíny COT reportů v čase ČR (SEČ/SELČ).",
   "27. 11.: COT skóre se nově počítá automaticky pravidlem. CAD tím vychází +1 (dřív 0): spekulanti 13 týdnů kryjí shorty.",
   "27. 11.: Nový COT report vyjde až v pondělí 30. 11. ve 21:30 (posun kvůli Díkůvzdání). Data jsou stále k 17. 11."
+ ],
+ "summary": "Trh plně oceňuje zvýšení sazeb Fedu 9. 12. a dolar je na 21měsíčním maximu (DXY ~105). USD/JPY vystoupal až na 161,47 a japonské ministerstvo financí dnes jedná s USA, takže roste riziko intervence. Ropa se po útoku Hútíů na Saúdskou Arábii vrátila k ~95 USD. V pátek 4. 12. vychází americké NFP (14:30) a nový COT (21:30), příští týden rozhoduje RBA, RBNZ, BoC, Fed a SNB.",
+ "risks": [
+  {
+   "title": "Energie a Blízký východ",
+   "text": "Brent 2. 12. +4,8 % na ~95 USD po útoku Hútíů na saúdský plynový závod (v listopadu přitom −18 %). Další eskalace podporuje USD, CHF, JPY a CAD a drží centrální banky v jestřábím režimu. Uklidnění a pokles ropy by naopak oslabil argument pro další zvyšování."
+  },
+  {
+   "title": "Intervence v JPY",
+   "text": "USD/JPY 2. 12. až 161,47 (4měsíční maximum). Ministr financí Katajama varuje před „rozhodnými kroky“ a 3. 12. jedná s Bessentem, hrozí i koordinovaná intervence. BoJ 18. 12. zvýší s ~86% pravděpodobností. Spekulanti jsou silně long JPY (+140 tis., COT index 3R 89), takže u USD/JPY a GBP/JPY fundament a COT nesouhlasí. NZD/JPY a AUD/JPY mají obojí bearish."
+  },
+  {
+   "title": "Přeplněné shorty AUD a NZD",
+   "text": "AUD má rekordní net short −185 tis. (COT index 0), NZD jen 19 % long (index 2). Trend je bearish, ale při pozitivním překvapení hrozí prudký short-squeeze. Pozor hlavně na RBNZ 9. 12., kde část analytiků čeká zvýšení na 3,00 %. EUR naopak začíná kryt shorty (+20 tis. za týden)."
+  },
+  {
+   "title": "Týden centrálních bank 8.–10. 12.",
+   "text": "RBA (pauza ~97 % v ceně), RBNZ (možné zvýšení), BoC, Fed (+25 bp plně v ceně, ~9 % šance na +50 bp) a SNB. Protože je zvýšení Fedu už v ceně, rozhodne hlavně tón a dot plot. Holubičí signál by mohl dolar oslabit i po zvýšení. Před tím v pátek 4. 12. NFP."
+  }
  ]
 }

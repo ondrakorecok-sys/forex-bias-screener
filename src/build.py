@@ -55,7 +55,7 @@ ct,ctz=CAL['cot_release_time']; cotrel=[]
 for d in CAL['cot_releases']:
     dt=prg(d,ct,ctz)
     if dt>=now: cotrel.append(dict(date=f"{DN[dt.weekday()]} {dt.day}. {dt.month}.",time=dt.strftime('%H:%M'),days=(dt.date()-now.date()).days,iso=dt.isoformat()))
-out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+' SEČ',changelog=F.get('changelog',[]))
+out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+' SEČ',changelog=F.get('changelog',[]),summary=F.get('summary',''),risks=F.get('risks',[]))
 json.dump(out,open(os.path.join(D,'data.json'),'w'),ensure_ascii=False)
 t=open(os.path.join(D,'template.html')).read().replace('__DATA__',json.dumps(out,ensure_ascii=False))
 open(os.path.join(D,'index.html'),'w').write(t)
