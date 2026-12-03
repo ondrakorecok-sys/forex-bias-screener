@@ -124,12 +124,12 @@ const REMOTE='https://raw.githubusercontent.com/ondrakorecok-sys/forex-bias-scre
 async function remoteData(D){
  const url=location.hostname.endsWith('github.io')?'data.json':REMOTE;
  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
- try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;const R=await r.json();
+ try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;const R=await r.json();LIVE.checked=true;
   if(R&&R.C&&R.P&&(!D.built_iso||R.built_iso>=D.built_iso)){for(const k of Object.keys(R))D[k]=R[k];LIVE.remote=true}}catch(e){clearTimeout(to)}
 }
 (async()=>{const st=document.getElementById('livest');if(st)st.textContent='načítám aktuální data…';await remoteData(D);await liveCot(D);D.meet=D.meet.filter(m=>new Date(m.iso)>new Date()-36e5*2);D.cotrel=D.cotrel.filter(r=>new Date(r.iso)>new Date());main()})();
 function main(){
-const st=document.getElementById('livest');if(st){st.innerHTML=(LIVE.remote?'<span class="tag sb">Fundamenty aktuální (GitHub)</span> ':'<span class="tag sn">Fundamenty ze souboru</span> ')+(LIVE.state==='live'?'<span class="tag sb">COT živě z CFTC</span>':'<span class="tag sn">COT uložený při aktualizaci</span>')}
+const st=document.getElementById('livest');if(st){st.innerHTML=(LIVE.remote?'<span class="tag sb">Fundamenty aktuální (GitHub)</span> ':LIVE.checked?'<span class="tag sb">Fundamenty aktuální (soubor je nejnovější)</span> ':'<span class="tag sn">Fundamenty ze souboru (GitHub nedostupný)</span> ')+(LIVE.state==='live'?'<span class="tag sb">COT živě z CFTC</span>':'<span class="tag sn">COT uložený při aktualizaci</span>')}
 
 const C=D.C,P=D.P,fmt=n=>n.toLocaleString('cs-CZ'),sg=n=>(n>0?'+':'')+n;
 const cls=x=>x>0?'pos':x<0?'neg':'';
