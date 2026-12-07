@@ -1,0 +1,52 @@
+name: Ceny z Tiingo + build
+
+on:
+  schedule:
+    - cron: "20 0 * * 2-6"   # po uzavření denní svíčky (00:00 UTC), út–so
+  push:
+    branches: [main]
+    paths:
+      - "src/fundamentals.json"
+      - "src/calendar.json"
+      - "src/cot_raw.json"
+      - "src/template.html"
+      - "src/build.py"
+      - "src/prices.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stáhnout ceny (Tiingo)
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: python3 src/prices.py src
+      - name: Build
+        env:
+          TZ: Europe/Prague
+        run: |
+          python3 src/build.py src
+          cp src/data.json data.json
+          cp src/standalone.html index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data.json index.html
+          [ -f src/prices.json ] && git add src/prices.json
+          if git diff --cached --quiet; then echo "Beze změn"; exit 0; fi
+          git commit -m "Ceny Tiingo + build $(date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -X theirs origin main || { git rebase --abort; echo "Konflikt – přeskakuji, příští běh to dožene"; exit 0; }
+          git push
