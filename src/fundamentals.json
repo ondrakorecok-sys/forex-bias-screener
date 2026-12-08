@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07",
+ "asof": "2026-12-08",
  "currencies": {
   "USD": {
    "name": "Americký dolar",
@@ -12,7 +12,7 @@
    "cpi_txt": "3,7 % r/r (září); jádro 2,6 %. Říjen: +0,4 % m/m, jádro +0,3 % (r/r BLS nezveřejnil – chybí data za 10/2025)",
    "gdp_txt": "Q3: +3,4 % anualizovaně (BEA, předběžný odhad), Q2 +2,2 %",
    "un_txt": "4,0 % (listopad, z 4,1 %; pokles hlavně odchodem z pracovní síly), NFP −6 tis. (odhad +90 tis.), revize za září–říjen −78 tis.; mzdy +3,0 % r/r (+0,2 % m/m)",
-   "news": "Fed (předseda Warsh) v hike cyklu kvůli energetickému šoku. NFP za listopad −6 tis. (odhad +90 tis.) – trh práce slábne, přesto trh oceňuje ~95 % šanci na +25 bp 9. 12. (malou i na +50 bp). Dolar v pondělí 7. 12. drží blízko ročních maxim (DXY v pátek ráno až 105,31). Výprodej AI akcií dává dolaru podporu jako bezpečnému přístavu. CPI za listopad vyjde čt 10. 12.",
+   "news": "Fed (předseda Warsh) v hike cyklu kvůli energetickému šoku. NFP za listopad −6 tis. (odhad +90 tis.) – trh práce slábne, přesto trh oceňuje ~95 % šanci na +25 bp 9. 12. (malou i na +50 bp). DXY po pátečním 21měsíčním maximu 105,31 mírně ustoupil k ~104,7. Výprodej AI akcií dává dolaru podporu jako bezpečnému přístavu. CPI za listopad vyjde čt 10. 12.",
    "s": {
     "rates": 2,
     "infl": 1,
@@ -139,9 +139,9 @@
    "next": "17.–18. 12. 2026",
    "cpi": 2.3,
    "cpi_txt": "2,3 % r/r (říjen, celostátně); jádro 2,2 %, core-core 2,2 %. Tokio listopad: jádro 2,9 % (nejvýš za 16 měs., konec dotací na energie), core-core 2,5 %",
-   "gdp_txt": "Q3: −0,1 % anualizovaně (první pokles po 4 čtvrtletích), spotřeba −0,3 %",
+   "gdp_txt": "Q3: −0,8 % anualizovaně, −0,2 % q/q (revize 8. 12., předběžně −0,1 %; slabší export −0,9 % q/q), investice firem +1,8 %, spotřeba −0,2 %",
    "un_txt": "2,4 % (září)",
-   "news": "Ueda 30. 11.: BoJ rozhodne „vhodně“ i na příštím zasedání → OIS ~86 % šance na zvýšení na 1,50 % 18. 12. USD/JPY 3. 12. až 161,48, 4. 12. po slabém NFP k ~160,4. Katajama po hovoru s Bessentem slíbil zasáhnout proti nadměrným pohybům a připustil koordinovanou intervenci s USA. Spekulanti v COT (1. 12.) snížili net long o 49 tis. na +91 tis. Proti: kontrakce HDP a nízká sazba → záporný úrokový diferenciál.",
+   "news": "HDP Q3 revidován 8. 12. na −0,8 % anualizovaně (z −0,1 %) kvůli slabšímu exportu; podle tržních komentářů to zvýšení BoJ na 1,50 % 18. 12. nezastaví (OIS ~86 %). USD/JPY kolem 160,0–160,4, Katajama hrozí intervencí (i koordinovanou s USA) – riziko pro short JPY. Spekulanti v COT (1. 12.) net long +91 tis. Proti: kontrakce HDP a nízká sazba → záporný úrokový diferenciál.",
    "s": {
     "rates": 1,
     "infl": 0,
@@ -174,6 +174,10 @@
     [
      "CNBC: yen 161 (2. 12.)",
      "https://cnbc.com/amp/2026/12/02/dollar-yen-intervention-federal-reserve-forex.html"
+    ],
+    [
+     "Cabinet Office – revize HDP Q3 (zpráva 8. 12.)",
+     "https://investinglive.com/news/japan-q3-gdp-revised-to-0-8-annualised-as-exports-drag-but-boj-hike-stays-on-track/"
     ]
    ]
   },
@@ -259,14 +263,14 @@
    "name": "Australský dolar",
    "cb": "RBA",
    "rate": 4.85,
-   "rate_txt": "4,85 %",
-   "last": "3. 11. +25 bp (5. zvýšení v roce, hlasování 6–3); vypuštěn výhled dalšího zvyšování",
-   "next": "8. 12. 2026",
+   "rate_txt": "4,85 % (8. 12. ponecháno jednomyslně)",
+   "last": "8. 12. 2026 – beze změny na 4,85 % (jednomyslně, první pauza od srpna)",
+   "next": "9.–10. 2. 2027",
    "cpi": 4.9,
    "cpi_txt": "4,9 % r/r (říjen, měsíční CPI); trimmed mean 3,8 %",
    "gdp_txt": "Q3: +0,3 % q/q, +1,9 % r/r (ABS 2. 12.; čekalo se 0,5 % / 2,1 %). Slabá spotřeba domácností, čistý export −0,9 p. b.; investice firem +6,6 % (datová centra, energetika)",
    "un_txt": "4,9 % (říjen) — nejvýš od 2021, −44 tis. pracovních míst",
-   "news": "Nejvyšší sazba v G8 (carry +), ale RBA pravděpodobně na vrcholu (split 6–3); po slabém HDP Q3 trh oceňuje ~99,6 % pauzu 8. 12. a další krok jako snížení v 2027. Trh práce praská (nezaměstnanost 4,9 %). Vysoká inflace + slabý růst = stagflační riziko.",
+   "news": "RBA 8. 12. jednomyslně ponechala sazbu na 4,85 % (první pauza po pěti zvýšeních v roce 2026, v listopadu split). Inflace se podle RBA vrátí do pásma až koncem 2027 a většinu roku zůstane nad 3 %, rizika inflace vidí nahoru, takže pauza nezní holubičí. Další zasedání až v únoru. Nejvyšší sazba v G8 (carry +), ale trh práce praská (nezaměstnanost 4,9 %) a HDP Q3 jen +0,3 % q/q – stagflační riziko.",
    "s": {
     "rates": 0,
     "infl": 1,
@@ -291,6 +295,10 @@
     [
      "ABS National Accounts Q3",
      "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
+    ],
+    [
+     "RBA – rozhodnutí 8. 12. 2026",
+     "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
     ]
    ]
   },
@@ -335,6 +343,7 @@
   }
  },
  "changelog": [
+  "8. 12.: AUD – RBA podle očekávání ponechala sazbu na 4,85 %, tentokrát jednomyslně; inflace podle RBA zůstane nad 3 % většinu 2027 (rizika nahoru), další zasedání v únoru. Skóre AUD beze změny. JPY – revize HDP Q3 na −0,8 % anualizovaně (z −0,1 %), skóre růstu už bylo −2, hike BoJ 18. 12. dál v ceně. COT stále k 1. 12. Žádný bias páru se nezměnil.",
   "7. 12.: Bez nových dat, přepočítáno. COT stále k 1. 12. (ověřeno na CFTC, další report pá 11. 12. ve 21:30). Dolar v pondělí drží u ročních maxim před Fedem (v ceně ~95 % +25 bp, malá šance i na +50 bp), USD/JPY ~160,8. Zítra v 0:50 revize japonského HDP za Q3 a ve 4:30 RBA (konsenzus bank i ASX: pauza na 4,85 %). Žádné skóre měny ani bias páru se nezměnil.",
   "6. 12.: Bez nových dat (víkend), přepočítáno. COT stále k 1. 12. (další report pá 11. 12. ve 21:30). Před týdnem pěti centrálních bank: BoC zvýšení na 2,75 % trh oceňuje z ~92 %, RBNZ ~88 %, Fed ~95 %, RBA pauza ~99,6 %. Žádné skóre měny ani bias páru se nezměnil.",
   "5. 12.: Nový COT report (k 1. 12.): JPY net long −49 tis. na +91 tis., CAD −30 tis. (net −65 tis.), EUR kryje shorty (+28 tis., net −95 tis.), AUD +17 tis. (net −167 tis.), CHF −4 tis. EUR COT skóre −2 → 0, CAD +1 → −1. USD – NFP za listopad −6 tis. (odhad +90 tis., revize −78 tis.), nezaměstnanost 4,0 %: skóre trhu práce −1 → −2 (USD Σ 5 → 4). CAD – trh práce +24 tis., nezaměstnanost 6,4 % (z 6,7 %): skóre trhu práce −2 → −1 (CAD Σ 1 → 2). Fed hike 9. 12. dál v ceně z ~95 %. Jasný bias ztratily EUR/USD, EUR/GBP, AUD/CAD a NZD/CAD (COT už nesouhlasí), nově STRONG BULLISH EUR/NZD.",
@@ -348,26 +357,25 @@
   "28. 11.: JPY – tokijské jádrové CPI za listopad 2,9 % (nejvýš za 16 měsíců, kvůli konci dotací na energie; core-core zpomalilo na 2,5 %). Podporuje prosincové zvýšení BoJ, skóre beze změny. CAD – HDP za Q3 vyjde 30. 11. COT stále k 17. 11.; žádný bias se nezměnil.",
   "27. 11.: Stažený HTML soubor si teď při otevření sám stáhne nejnovější COT z CFTC a přepočítá COT biasy. Fundamenty v něm zůstávají ze dne stažení.",
   "27. 11.: CHF – doplněn Q3 HDP (SECO flash +0,2 % q/q, nad očekávání). Skóre beze změny. Jinak bez nových dat; COT report stále k 17. 11.",
-  "27. 11.: Přidán kalendář zasedání 8 centrálních bank a termíny COT reportů v čase ČR (SEČ/SELČ).",
-  "27. 11.: COT skóre se nově počítá automaticky pravidlem. CAD tím vychází +1 (dřív 0): spekulanti 13 týdnů kryjí shorty."
+  "27. 11.: Přidán kalendář zasedání 8 centrálních bank a termíny COT reportů v čase ČR (SEČ/SELČ)."
  ],
- "summary": "Pondělí před týdnem pěti centrálních bank – nová makrodata zatím nevyšla, skóre i biasy párů beze změny (8 STRONG párů, všechny stojí na slabosti AUD a NZD). Dolar drží u ročních maxim, USD/JPY kolem 160,8. Zítra (út 8. 12.) v 0:50 revize japonského HDP za Q3 a ve 4:30 RBA (čeká se pauza na 4,85 %); ve středu RBNZ ve 2:00 (zvýšení na 3,00 %?), BoC v 15:45 a Fed ve 20:00 (~95 % na +25 bp na 4,00–4,25 %, nový dot plot), ve čtvrtek SNB v 9:30 a americké CPI ve 14:30, v pátek ve 21:30 nový COT report.",
+ "summary": "RBA ráno (4:30) podle očekávání ponechala sazbu na 4,85 %, jednomyslně a s varováním, že inflace zůstane nad 3 % většinu roku 2027 – AUD tím nedostal holubičí ránu, ale ani nový impuls. Revize japonského HDP za Q3 vyšla horší (−0,8 % anualizovaně), trh přesto dál čeká zvýšení BoJ 18. 12.; USD/JPY kolem 160. Biasy párů beze změny (8 STRONG, všechny na slabosti AUD a NZD). Rozhodující den je zítra: RBNZ ve 2:00, BoC v 15:45 a Fed ve 20:00.",
  "risks": [
   {
-   "title": "Fed 9. 12. a US CPI 10. 12.",
-   "text": "Trh i po slabém NFP (−6 tis., revize −78 tis.) oceňuje ~95 % zvýšení na 4,00–4,25 % a malou šanci na +50 bp; dolar drží u ročních maxim (DXY 4. 12. až 105,31). Rozhodne dot plot a tón Warshe (st 20:00) a den nato CPI za listopad (čt 14:30). Holubičí signál by dolar srazil, jestřábí s horkou inflací by ho poslal na nová maxima."
+   "title": "Fed st 9. 12. ve 20:00 a US CPI čt 14:30",
+   "text": "Trh i po slabém NFP (−6 tis.) oceňuje ~95 % zvýšení na 4,00–4,25 %. DXY po pátečním maximu 105,31 ustoupil k ~104,7. Rozhodne dot plot a tón Warshe, den nato CPI za listopad. Holubičí signál by dolar srazil, jestřábí s horkou inflací by ho poslal na nová maxima."
   },
   {
-   "title": "RBA a RBNZ – přeplněné shorty AUD a NZD",
-   "text": "NZD je jen 18,9 % long (COT index 26T 8), AUD net short −167 tis. (21,2 % long, index 3R 6). Jestřábí tón RBA (út 4:30, banky i ASX čekají pauzu na 4,85 %) nebo zvýšení RBNZ na 3,00 % s výhledem dalších kroků (st 2:00; trh ~77–88 %, ekonomové čekají rozdělené hlasování) mohou spustit short-squeeze; další překvapivé držení RBNZ by NZD naopak srazilo. Všech 8 STRONG párů stojí na slabosti AUD/NZD."
+   "title": "RBNZ st 9. 12. ve 2:00 – přeplněné shorty NZD a AUD",
+   "text": "NZD je jen 18,9 % long (COT index 26T 8), AUD net short −167 tis. (21,2 % long). Trh čeká zvýšení RBNZ na 3,00 % (~77–88 %); jestřábí výhled může spustit short-squeeze v NZD i AUD, překvapivé držení by NZD naopak srazilo. RBA dnes ponechala 4,85 % bez holubičího tónu. Všech 8 STRONG párů stojí na slabosti AUD/NZD."
   },
   {
    "title": "Intervence v JPY a BoJ 18. 12.",
-   "text": "USD/JPY kolem 160,8 (3. 12. až 161,48). Katajama hrozí intervencí, i koordinovanou s USA; BoJ 18. 12. zvýší na 1,50 % s ~86% pravděpodobností. Zítra v 0:50 revize HDP za Q3 (předběžně −0,1 % anualizovaně) – hlubší propad by mohl zpochybnit hike. Spekulanti net long JPY snížili o 49 tis. na +91 tis."
+   "text": "USD/JPY kolem 160,0–160,4 (3. 12. až 161,48). Katajama hrozí intervencí, i koordinovanou s USA. HDP Q3 revidován na −0,8 % anualizovaně, trh přesto oceňuje ~86 % zvýšení na 1,50 %. Spekulanti net long JPY +91 tis."
   },
   {
-   "title": "BoC 9. 12., ropa a CAD",
-   "text": "Zvýšení na 2,75 % (st 15:45) je v ceně z ~92 %, pro CAD bude klíčový výhled dalšího zpřísnění. Spekulanti přitom 1. 12. přidali 30 tis. shortů (net −65 tis., 34 % long) – COT a fundament CAD se rozcházejí. Eskalace na Blízkém východě (útoky Hútíů) by přes ropu podpořila CAD, a jako bezpečné přístavy USD a CHF."
+   "title": "BoC st 9. 12. v 15:45, ropa a CAD",
+   "text": "Zvýšení na 2,75 % je v ceně z ~92 %, klíčový bude výhled. Spekulanti 1. 12. přidali 30 tis. shortů (net −65 tis., 34 % long) – COT a fundament CAD se rozcházejí. Eskalace na Blízkém východě by přes ropu podpořila CAD a jako bezpečné přístavy USD a CHF."
   }
  ]
 }
