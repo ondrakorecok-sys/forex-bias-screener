@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "currencies": {
   "USD": {
    "name": "Americký dolar",
@@ -67,24 +67,28 @@
   "EUR": {
    "name": "Euro",
    "cb": "ECB",
-   "rate": 2.5,
-   "rate_txt": "2,50 % (depo)",
-   "last": "Zvýšení v červnu a září; 29. 10. drženo s jestřábím tónem",
-   "next": "17. 12. 2026",
+   "rate": 2.75,
+   "rate_txt": "2,75 % (depo, 17. 12. +25 bp)",
+   "last": "17. 12. 2026 – zvýšení o 25 bp na 2,75 % (třetí letos; MRO 2,90 %)",
+   "next": "4. 2. 2027",
    "cpi": 3.7,
    "cpi_txt": "3,7 % r/r (listopad, bleskový odhad; konsenzus 3,9 %) po 4,0 % v říjnu; jádro 2,4 % (z 2,6 %), energie +18,1 %, služby 3,1 %, m/m −0,6 %",
    "gdp_txt": "Q3: +0,4 % q/q, +1,3 % r/r (Francie −0,1 %); bleskový kompozitní PMI prosinec 51,3 (z 51,9, šestiměsíční minimum, odhad 52,0), nové zakázky ale rostou",
    "un_txt": "6,5 % (září), meziročně nahoru z 6,3 %",
-   "news": "ECB dnes (čt 17. 12., 14:15) – trh čeká zvýšení depa na 2,75 % a nové projekce při HICP 3,7 %. Prosincové PMI 51,3 (šestiměsíční minimum) ukazuje slábnoucí růst. Reálná sazba hluboko záporná, energetický šok a francouzský rozpočet; EUR/USD tlačen silným dolarem.",
+   "news": "ECB 17. 12. zvýšila depo na 2,75 % (třetí zvýšení letos); nové projekce vidí inflaci nad cílem až do 2029. Lagardeová se k dalšímu kroku nezavázala („mrak nejistoty“, energie dál zdražují), trh přesto oceňuje ~80 % na zvýšení do března. 8. 2. nastupuje nový prezident Pablo Hernández de Cos. EUR/USD ~1,067, nejníž od dubna 2025; PMI 51,3.",
    "s": {
     "rates": 1,
     "infl": 1,
     "growth": 0,
     "labor": -1,
-    "news": -1
+    "news": 0
    },
    "cotscore": -2,
    "src": [
+    [
+     "ECB 17. 12. (Euronews)",
+     "https://www.euronews.com/2026/12/17/lagarde-defends-ecb-rate-hike-but-warns-of-cloud-of-uncertainty"
+    ],
     [
      "Eurostat HICP flash 11/2026",
      "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
@@ -107,30 +111,30 @@
    "name": "Britská libra",
    "cb": "BoE",
    "rate": 4.0,
-   "rate_txt": "4,00 %",
-   "last": "5. 11. +25 bp (8–1, jeden člen chtěl +50 bp)",
-   "next": "17. 12. 2026",
+   "rate_txt": "4,00 % (17. 12. drženo 5–4)",
+   "last": "17. 12. 2026 – překvapivé držení 4,00 % (5–4; Mann, Pill, Lombardelli a Greene pro +25 bp)",
+   "next": "4. 2. 2027",
    "cpi": 3.6,
    "cpi_txt": "3,6 % r/r (listopad, ONS 16. 12.; beze změny, odhad 3,7 %); jádro 2,8 %, služby 3,7 %, m/m −0,3 %. BoE čeká ~5 % v pol. 2027",
    "gdp_txt": "Q3: +0,7 % q/q (ONS), Q2 +0,5 %; bleskový kompozitní PMI prosinec 50,5 (z 53,4, nejníž od června) → růst v prosinci ~0,2 %",
    "un_txt": "4,7 % (3M do října, z 4,6 %; konsenzus 4,6 %); mzdy celkem 3,3 % (odhad 3,4 %), běžné 3,4 % – nejníž v řadě, reálné mzdy ~0 %; ONS upozorňuje na možné podhodnocení mezd o ~0,2 b. kvůli chybě v datech; volná místa ~690 tis. (12leté minimum)",
-   "news": "BoE dnes (čt 17. 12., 13:00 SEČ) rozhoduje; trh oceňuje ~72–80 % šanci na zvýšení na 4,25 %, Goldman a Deutsche čekají těsné hlasování 5–4. Listopadové CPI 3,6 % (pod odhadem 3,7 %, jádro 2,8 %) a prudký pokles PMI na 50,5 posilují holubičí menšinu. Trh práce slábne (nezaměstnanost 4,7 %, mzdy 3,3 %). GBP/USD u ~1,28, nejníž od dubna 2025.",
+   "news": "BoE 17. 12. překvapivě ponechala sazbu na 4,00 % (5–4), ačkoli trh oceňoval ~80 % na zvýšení; většina odkázala na pokles cen energií a slabé širší inflační tlaky. Čtyři členové chtěli 4,25 %, únorové zvýšení zůstává ve hře. GBP/USD spadl na 20měsíční minimum ~1,27. CPI 3,6 % (pod odhadem), PMI 50,5, nezaměstnanost 4,7 %.",
    "s": {
-    "rates": 2,
+    "rates": 1,
     "infl": 1,
     "growth": 1,
     "labor": -1,
-    "news": 0
+    "news": -1
    },
    "cotscore": 1,
    "src": [
     [
-     "BoE Nov 2026",
-     "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+     "BoE prosinec 2026 (FinScans)",
+     "https://finscans.com/news/2026/12/17/bank-of-england-holds-rate-at-4-as-four-members-push-for"
     ],
     [
-     "ONS CPI",
-     "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"
+     "ONS CPI listopad",
+     "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
     ],
     [
      "ONS GDP Q3",
@@ -145,15 +149,15 @@
   "JPY": {
    "name": "Japonský jen",
    "cb": "BoJ",
-   "rate": 1.25,
-   "rate_txt": "1,25 %",
-   "last": "Zvýšení v červnu a září; 30. 10. drženo (8–1, Takata pro 1,5 %)",
-   "next": "17.–18. 12. 2026",
+   "rate": 1.5,
+   "rate_txt": "1,50 % (18. 12. +25 bp, platí od 21. 12.)",
+   "last": "18. 12. 2026 – zvýšení o 25 bp na 1,50 % (7–2, Asada a Sato proti), nejvýš od 1995",
+   "next": "19. 1. 2027 (ověř)",
    "cpi": 2.3,
    "cpi_txt": "2,3 % r/r (říjen, celostátně); jádro 2,2 %, core-core 2,2 %. Tokio listopad: jádro 2,9 % (nejvýš za 16 měs., konec dotací na energie), core-core 2,5 %",
    "gdp_txt": "Q3: −0,8 % anualizovaně, −0,2 % q/q (revize 8. 12., předběžně −0,1 %; slabší export −0,9 % q/q), investice firem +1,8 %, spotřeba −0,2 %",
    "un_txt": "2,4 % (září)",
-   "news": "Tankan (14. 12.): velcí výrobci +27 (z +24, odhad +26), nejvýš od 1991, sedmé zlepšení v řadě; velcí nevýrobci +36; investice firem plánovány +11,4 %, výrazný nedostatek pracovníků (−38) – podporuje zvýšení BoJ na 1,50 % 18. 12. (podle Kjóda BoJ informovala vládu). HDP Q3 −0,8 % anualizovaně. USD/JPY ~161,4, Katajama hrozí intervencí. Spekulanti net long JPY +41 tis. (k 8. 12.).",
+   "news": "BoJ 18. 12. zvýšila sazbu na 1,50 % (7–2), nejvýš za 31 let, a signalizovala další zvýšení podle vývoje (nedostatek pracovníků, energie, slabý jen). Jen zpočátku posílil ~0,3 %, USD/JPY ~161; riziko intervence. Tankan velkých výrobců +27. Spekulanti snížili net long JPY na +14,8 tis. (k 14. 12.).",
    "s": {
     "rates": 1,
     "infl": 0,
@@ -163,6 +167,10 @@
    },
    "cotscore": 2,
    "src": [
+    [
+     "BoJ 18. 12. (FXStreet)",
+     "https://fxstreet.com/news/japanese-yen-faces-pressure-against-us-dollar-as-boj-raises-rates-by-25-bps-to-15-202612180300"
+    ],
     [
      "Stat. Bureau Japan – Tokyo CPI",
      "https://www.stat.go.jp/english/data/cpi/"
@@ -375,6 +383,7 @@
   }
  },
  "changelog": [
+  "18. 12.: BoE 17. 12. překvapivě držela 4,00 % (5–4, trh čekal zvýšení) → GBP skóre sazeb +2 → +1, zprávy 0 → −1 (GBP celkem +3 → +1); GBP/USD na 20měsíčním minimu ~1,27. ECB zvýšila depo na 2,75 %, projekce inflace nad cílem do 2029 → EUR zprávy −1 → 0 (EUR celkem 0 → +1). BoJ zvýšila na 1,50 % (7–2), signál dalších kroků; skóre JPY beze změny. COT stále k 14. 12.",
   "17. 12.: GBP – CPI listopad 3,6 % (beze změny, pod odhadem 3,7 %, jádro 2,8 %), bleskový PMI prudce dolů na 50,5 (z 53,4); skóre růstu +2 → +1 (GBP celkem +4 → +3). NZD – HDP Q3 +0,3 % q/q (odhad 0,5 %), Q2 revidováno na 0,0 %. AUD – nezaměstnanost 4,8 % (z 4,9 %), ale plné úvazky −42 tis. Eurozóna PMI 51,3 (6M minimum). Nový COT k 14. 12. (CFTC nově vydává ve st a pá): JPY net long 40,6 → 14,8 tis., CAD −105 → −122 tis., AUD kryl shorty −95,8 → −79,0 tis., NZD −52,1 → −46,3 tis., EUR −82,5 → −75,8 tis., USD 11,7 → 17,5 tis.",
   "16. 12.: GBP – britský trh práce slabší: nezaměstnanost 4,7 % (z 4,6 %, nad odhad), mzdy 3,3 % (pod odhad), reálné mzdy ~0; GBP/USD krátce těsně nad 1,28 (nejníž od dubna 2025). Skóre trhu práce 0 → −1 (GBP celkem +5 → +4). Biasy párů beze změny, GBP páry slabší (GBP/CHF a GBP/CAD +4, těsně nad hranicí). COT k 8. 12., 7 STRONG.",
   "15. 12.: CAD – listopadová inflace prudce zpomalila na 2,4 % (z 3,1 %, odhad 2,6 %), jádro 1,7–2,0 %; skóre inflace 0 → −1 (CAD celkem +1 → 0). AUD/CAD ztratil fundamentální bias („Fundament bearish“ → „Bez biasu“); GBP/CAD zůstává STRONG a zesílil (+5). JPY – Tankan velkých výrobců +27, nejvýš od 1991 (podpora pro zvýšení BoJ v pátek); skóre beze změny. COT k 8. 12., 7 STRONG párů beze změny.",
@@ -388,26 +397,25 @@
   "7. 12.: Bez nových dat, přepočítáno. COT stále k 1. 12. (ověřeno na CFTC, další report pá 11. 12. ve 21:30). Dolar v pondělí drží u ročních maxim před Fedem (v ceně ~95 % +25 bp, malá šance i na +50 bp), USD/JPY ~160,8. Zítra v 0:50 revize japonského HDP za Q3 a ve 4:30 RBA (konsenzus bank i ASX: pauza na 4,85 %). Žádné skóre měny ani bias páru se nezměnil.",
   "6. 12.: Bez nových dat (víkend), přepočítáno. COT stále k 1. 12. (další report pá 11. 12. ve 21:30). Před týdnem pěti centrálních bank: BoC zvýšení na 2,75 % trh oceňuje z ~92 %, RBNZ ~88 %, Fed ~95 %, RBA pauza ~99,6 %. Žádné skóre měny ani bias páru se nezměnil.",
   "5. 12.: Nový COT report (k 1. 12.): JPY net long −49 tis. na +91 tis., CAD −30 tis. (net −65 tis.), EUR kryje shorty (+28 tis., net −95 tis.), AUD +17 tis. (net −167 tis.), CHF −4 tis. EUR COT skóre −2 → 0, CAD +1 → −1. USD – NFP za listopad −6 tis. (odhad +90 tis., revize −78 tis.), nezaměstnanost 4,0 %: skóre trhu práce −1 → −2 (USD Σ 5 → 4). CAD – trh práce +24 tis., nezaměstnanost 6,4 % (z 6,7 %): skóre trhu práce −2 → −1 (CAD Σ 1 → 2). Fed hike 9. 12. dál v ceně z ~95 %. Jasný bias ztratily EUR/USD, EUR/GBP, AUD/CAD a NZD/CAD (COT už nesouhlasí), nově STRONG BULLISH EUR/NZD.",
-  "4. 12.: USD – ISM služby za listopad 55,8 (nad odhad 54,5, nové zakázky nejvýš od 2021), DXY nad 105 a trh dává ~91 % šanci na hike Fedu 9. 12.; skóre beze změny. JPY – po hovoru Katajama–Bessent USD/JPY z 161,48 k ~161, Katajama hrozí (i koordinovanou) intervencí. NZD – trh oceňuje ~77 % šanci na zvýšení RBNZ 9. 12. COT stále k 24. 11. (nový report dnes ve 21:30). Žádné skóre měny ani bias páru se nezměnil.",
-  "3. 12.: CHF – CPI za listopad 1,4 % r/r (z 1,5 %, dle odhadu), jádro 0,6 %; skóre beze změny před SNB 10. 12. USD – ADP jen +76 tis., přesto trh plně oceňuje hike Fedu 9. 12., DXY na 21měsíčním maximu. JPY – USD/JPY až 161,47, Katajama a Bessent dnes jednají (riziko intervence). NZD – část analytiků čeká 9. 12. zvýšení na 3,00 %. COT bez nového reportu (k 24. 11.), další v pátek 4. 12. ve 21:30. Žádný bias páru se nezměnil."
+  "4. 12.: USD – ISM služby za listopad 55,8 (nad odhad 54,5, nové zakázky nejvýš od 2021), DXY nad 105 a trh dává ~91 % šanci na hike Fedu 9. 12.; skóre beze změny. JPY – po hovoru Katajama–Bessent USD/JPY z 161,48 k ~161, Katajama hrozí (i koordinovanou) intervencí. NZD – trh oceňuje ~77 % šanci na zvýšení RBNZ 9. 12. COT stále k 24. 11. (nový report dnes ve 21:30). Žádné skóre měny ani bias páru se nezměnil."
  ],
- "summary": "Nový COT (k 14. 12.) a slabší britská data přeskupily tabulku: STRONG nově long USD/CHF, USD/CAD a short AUD/USD (USD COT +1), naopak EUR/NZD a NZD/JPY klesly na „Fundament“ (NZD kryje shorty) a GBP/JPY ztratil bias. Britské CPI 3,6 % (pod odhadem) a PMI 50,5 snížily skóre GBP na +3 – GBP/CHF a GBP/CAD jsou STRONG jen na hranici. Dnes BoE ve 13:00 a ECB ve 14:15 (obě čekají zvýšení), v pátek BoJ (~4:00) a ve 21:30 další COT.",
+ "summary": "BoE ve čtvrtek překvapivě nechala sazbu na 4,00 % (5–4) a GBP fundamentální skóre spadlo na +1 – GBP/CHF a GBP/CAD ztratily STRONG (zbývá jen COT), GBP/USD má nově fundamentální bias short. ECB zvýšila na 2,75 % a BoJ dnes ráno na 1,50 % (7–2) s výhledem dalších kroků; USD/JPY ~161. STRONG zůstává 6 párů, všechny tažené silným dolarem nebo slabým NZD/AUD. Dnes ve 21:30 nový COT (k 16. 12.).",
  "risks": [
   {
-   "title": "BoE dnes ve 13:00",
-   "text": "Trh oceňuje ~72–80 % na zvýšení na 4,25 %, čeká se hlasování 5–4. Po CPI 3,6 % (pod odhadem) a PMI 50,5 je držení reálné riziko. GBP je ve 4 z 8 STRONG párů; GBP/CHF a GBP/CAD mají fundamentální rozdíl jen +3 (hranice) – holubičí výsledek by jim bias vzal."
+   "title": "Libra po překvapení BoE",
+   "text": "Držení 4,00 % (5–4) proti ~80% očekávání zvýšení poslalo GBP/USD na 20měsíční minimum ~1,27. Čtyři členové chtěli 4,25 %, takže únor (4. 2.) je otevřený. GBP/AUD je STRONG jen na hranici (fund. +3) – další slabá britská data by mu bias vzala."
   },
   {
-   "title": "ECB dnes ve 14:15",
-   "text": "Čeká se zvýšení depa na 2,75 % a nové projekce při HICP 3,7 % a PMI 51,3 (6M minimum). EUR/NZD už není STRONG (COT rozdíl jen +1); holubičí výhled by EUR oslabil vůči dolaru u 21měsíčního maxima (DXY ~106,6)."
+   "title": "BoJ 1,50 % a USD/JPY ~161",
+   "text": "BoJ zvýšila 7–2 a slibuje další kroky, jen ale posílil jen ~0,3 %. USD/JPY nad 162 zvyšuje riziko intervence MF Japonska – prudký pohyb by zasáhl USD/JPY (fund. bullish +3) i NZD/JPY a AUD/JPY."
   },
   {
-   "title": "BoJ pá 18. 12. ~4:00, USD/JPY ~162",
-   "text": "Zvýšení na 1,50 % se čeká téměř jistě. Spekulanti ale prudce snížili net long JPY (40,6 → 14,8 tis.); holubičí výhled by USD/JPY tlačil nad 162 a zvýšil riziko intervence, jestřábí by vyvolal prudký obrat proti USD."
+   "title": "Dolar u 21měsíčního maxima",
+   "text": "4 ze 6 STRONG párů stojí na USD (fund. +4, COT 67,8 % long). Trh čeká lednové zvýšení Fedu (27. 1.); jakékoli holubičí signály nebo slabá data by rally dolaru (osmý týdenní zisk v řadě) mohly rychle obrátit."
   },
   {
-   "title": "Silný dolar a krytí shortů AUD/NZD",
-   "text": "Nové STRONG páry stojí na USD (fund. +4, COT 67,8 % long). AUD/USD ~0,638 je na minimu roku a přeprodaný, AUD kryl ~17 tis. shortů, NZD ~6 tis. Další COT už v pátek 21:30 (CFTC nově vydává ve středu a v pátek); pokračující krytí by oslabilo NZD/USD a AUD/USD."
+   "title": "COT dnes ve 21:30",
+   "text": "Nový report (k 16. 12.) ukáže, zda AUD (net −79 tis.) a NZD (−46 tis.) dál kryjí shorty a zda USD longy (+17,5 tis.) rostou. Pokles COT skóre USD na 0 by USD/CHF a USD/CAD vzal STRONG."
   }
  ]
 }
