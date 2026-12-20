@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19",
+ "asof": "2026-12-20",
  "currencies": {
   "USD": {
    "name": "Americký dolar",
@@ -383,6 +383,7 @@
   }
  },
  "changelog": [
+  "20. 12.: Bez nových dat, přepočítáno (víkend). USD/JPY ~161,4 u nejslabšího jenu od července; CBA vidí vysoké riziko intervence v příštích dnech. COT stále k 16. 12., 6 STRONG párů beze změny.",
   "19. 12.: Nový COT k 16. 12.: JPY net long dál dolů 14,8 → 4,8 tis., AUD znovu přidal shorty −79,0 → −88,5 tis., EUR −75,8 → −80,3 tis., CAD −122,0 → −126,1 tis., GBP −13,4 → −10,1 tis., USD beze změny +17,6 tis. USD: trh zvýšil sázky na lednový hike Fedu na ~86 %, dolar nejsilnější měnou týdne, libra nejslabší. Fundamentální skóre beze změny.",
   "18. 12.: BoE 17. 12. překvapivě držela 4,00 % (5–4, trh čekal zvýšení) → GBP skóre sazeb +2 → +1, zprávy 0 → −1 (GBP celkem +3 → +1); GBP/USD na 20měsíčním minimu ~1,27. ECB zvýšila depo na 2,75 %, projekce inflace nad cílem do 2029 → EUR zprávy −1 → 0 (EUR celkem 0 → +1). BoJ zvýšila na 1,50 % (7–2), signál dalších kroků; skóre JPY beze změny. COT stále k 14. 12.",
   "17. 12.: GBP – CPI listopad 3,6 % (beze změny, pod odhadem 3,7 %, jádro 2,8 %), bleskový PMI prudce dolů na 50,5 (z 53,4); skóre růstu +2 → +1 (GBP celkem +4 → +3). NZD – HDP Q3 +0,3 % q/q (odhad 0,5 %), Q2 revidováno na 0,0 %. AUD – nezaměstnanost 4,8 % (z 4,9 %), ale plné úvazky −42 tis. Eurozóna PMI 51,3 (6M minimum). Nový COT k 14. 12. (CFTC nově vydává ve st a pá): JPY net long 40,6 → 14,8 tis., CAD −105 → −122 tis., AUD kryl shorty −95,8 → −79,0 tis., NZD −52,1 → −46,3 tis., EUR −82,5 → −75,8 tis., USD 11,7 → 17,5 tis.",
@@ -396,26 +397,25 @@
   "9. 12.: NZD – RBNZ ve 2:00 zvýšila OCR o 25 bp na 3,00 % a signalizovala další zvýšení (projekce OCR Q4 2027 3,42 %); kiwi posílil. Skóre NZD: sazby −2 → −1, news −1 → 0 (celkem −6 → −4). AUD/NZD ztratil fundamentální bias (z „Fundament bullish“ na „Bez biasu“). Všech 8 STRONG párů zůstává, rozdíly u NZD párů se zúžily. COT stále k 1. 12.",
   "8. 12.: AUD – RBA podle očekávání ponechala sazbu na 4,85 %, tentokrát jednomyslně; inflace podle RBA zůstane nad 3 % většinu 2027 (rizika nahoru), další zasedání v únoru. Skóre AUD beze změny. JPY – revize HDP Q3 na −0,8 % anualizovaně (z −0,1 %), skóre růstu už bylo −2, hike BoJ 18. 12. dál v ceně. COT stále k 1. 12. Žádný bias páru se nezměnil.",
   "7. 12.: Bez nových dat, přepočítáno. COT stále k 1. 12. (ověřeno na CFTC, další report pá 11. 12. ve 21:30). Dolar v pondělí drží u ročních maxim před Fedem (v ceně ~95 % +25 bp, malá šance i na +50 bp), USD/JPY ~160,8. Zítra v 0:50 revize japonského HDP za Q3 a ve 4:30 RBA (konsenzus bank i ASX: pauza na 4,85 %). Žádné skóre měny ani bias páru se nezměnil.",
-  "6. 12.: Bez nových dat (víkend), přepočítáno. COT stále k 1. 12. (další report pá 11. 12. ve 21:30). Před týdnem pěti centrálních bank: BoC zvýšení na 2,75 % trh oceňuje z ~92 %, RBNZ ~88 %, Fed ~95 %, RBA pauza ~99,6 %. Žádné skóre měny ani bias páru se nezměnil.",
-  "5. 12.: Nový COT report (k 1. 12.): JPY net long −49 tis. na +91 tis., CAD −30 tis. (net −65 tis.), EUR kryje shorty (+28 tis., net −95 tis.), AUD +17 tis. (net −167 tis.), CHF −4 tis. EUR COT skóre −2 → 0, CAD +1 → −1. USD – NFP za listopad −6 tis. (odhad +90 tis., revize −78 tis.), nezaměstnanost 4,0 %: skóre trhu práce −1 → −2 (USD Σ 5 → 4). CAD – trh práce +24 tis., nezaměstnanost 6,4 % (z 6,7 %): skóre trhu práce −2 → −1 (CAD Σ 1 → 2). Fed hike 9. 12. dál v ceně z ~95 %. Jasný bias ztratily EUR/USD, EUR/GBP, AUD/CAD a NZD/CAD (COT už nesouhlasí), nově STRONG BULLISH EUR/NZD."
+  "6. 12.: Bez nových dat (víkend), přepočítáno. COT stále k 1. 12. (další report pá 11. 12. ve 21:30). Před týdnem pěti centrálních bank: BoC zvýšení na 2,75 % trh oceňuje z ~92 %, RBNZ ~88 %, Fed ~95 %, RBA pauza ~99,6 %. Žádné skóre měny ani bias páru se nezměnil."
  ],
- "summary": "Páteční COT (k 16. 12.) biasy nezměnil: spekulanti dál snižují net long JPY (+4,8 tis.) a AUD znovu přidal shorty (−88,5 tis.), USD drží +17,6 tis. Dolar byl nejsilnější měnou týdne a trh čeká lednové zvýšení Fedu (~86 %), libra po překvapivém držení BoE nejslabší. STRONG zůstává 6 párů. Do Vánoc žádné zasedání CB, další COT ve středu 23. 12. ve 21:30.",
+ "summary": "Víkend bez nových dat, biasy beze změny – STRONG zůstává 6 párů (long GBP/NZD, USD/CHF, USD/CAD, GBP/AUD; short NZD/USD, AUD/USD). Před svátečním týdnem je USD/JPY ~161,4 a trh sleduje možnou intervenci Japonska; hlavním datem týdne je americká inflace. Plnohodnotné obchodování jen po–st, čt a pá svátky; další COT ve středu 23. 12. ve 21:30.",
  "risks": [
   {
-   "title": "Dolar závisí na lednovém Fedu",
-   "text": "4 ze 6 STRONG párů stojí na USD (fund. +4, COT 67,5 % long). Trh oceňuje ~86 % na zvýšení 27. 1. a výnos 10letých je ~4,99 %. Slabší data (stavby domů −7,1 %, LEI −0,5 %) nebo holubičí Fed by rally dolaru mohly otočit."
+   "title": "Intervence Japonska",
+   "text": "USD/JPY ~161,4, nejslabší jen od července i po zvýšení BoJ na 1,50 %. Commonwealth Bank vidí riziko intervence v příštích dnech jako vysoké; Goldman a Rabobank čekají, že při silném dolaru bude mít jen krátký účinek. Spekulanti net long JPY jen +4,8 tis."
   },
   {
-   "title": "Jen a riziko intervence",
-   "text": "USD/JPY ~161–162 i po zvýšení BoJ na 1,50 %; spekulanti net long JPY už jen +4,8 tis. (z +40,6 tis. za týden). Intervence MF Japonska by vyvolala prudký pokles USD/JPY a zasáhla i NZD/JPY a AUD/JPY."
+   "title": "Americká inflace v tomto týdnu",
+   "text": "4 ze 6 STRONG párů stojí na USD (fund. +4, COT 67,5 % long). Trh oceňuje ~86 % na lednové zvýšení Fedu (27. 1.); měkčí inflační data by mohla rally dolaru, nejsilnější měny minulého týdne, přibrzdit."
   },
   {
    "title": "GBP/AUD na hranici",
-   "text": "Po držení BoE (5–4) má GBP fundamentální skóre jen +1 a GBP/AUD je STRONG s rozdílem +3, přesně na hranici. GBP COT je ale v 26týdenním maximu (idx 100) – slabá britská data by pár přesunula na „Jen COT“."
+   "text": "Po držení BoE (5–4) má GBP fundamentální skóre +1 a GBP/AUD je STRONG s rozdílem jen +3. AUD spekulanti znovu přidali shorty (−88,5 tis.), ale fundamentální oslabení GBP by pár posunulo na „Jen COT“."
   },
   {
    "title": "Nízká likvidita o svátcích",
-   "text": "Od 21. 12. do Nového roku bude na trhu menší objem, což zvyšuje riziko prudkých pohybů. COT vyjde 23. a 30. 12. a 4. a 6. 1. (pozor na posuny kvůli svátkům)."
+   "text": "Jen tři plné obchodní dny (po–st), ve čtvrtek a v pátek trhy zavřené nebo zkrácené. Tenký trh zvyšuje riziko prudkých pohybů a skluzů; další COT 23. a 30. 12."
   }
  ]
 }

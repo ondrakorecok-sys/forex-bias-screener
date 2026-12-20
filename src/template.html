@@ -220,8 +220,55 @@ function showPair(p,inv){
  <tr><td>COT Δ 4T</td><td class="${cls(cb.cot.chg4)}">${sg(fmt(cb.cot.chg4))}</td><td class="${cls(cq.cot.chg4)}">${sg(fmt(cq.cot.chg4))}</td></tr>
  <tr><td>COT index 3R</td><td>${cb.cot.idx156}</td><td>${cq.cot.idx156}</td></tr>
  <tr><td>Net 26T</td><td>${spark(cb.cot.hist)}</td><td>${spark(cq.cot.hist)}</td></tr></table></div></div>
- <ul class="why">${why.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ <ul class="why">${why.map(x=>`<li>${x}</li>`).join('')}</ul>${extra([b,qq],real)}</div>`;
 }
+// ===== rozšíření vyhledávače: zasedání, data měn, historie změn, odkazy, dohledání na webu =====
+const ROZ='https://claude.ai/artifact/VrqVMX1XQZmDa1FkDoW6uc';
+const escX=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WEB={};let webCtl=null;
+function curDet(k){const c=C[k];if(!c)return '';const mt=D.meet.filter(m=>m.cur===k).slice(0,2);
+ return `<div class="card"><div class="top"><h3>${k} · ${c.name}</h3><span class="tag ${c.fbias}">${c.fbias} ${sg(c.fs)}</span></div>
+ <div class="kv"><b>${c.cb}</b><span>${c.rate_txt} — ${c.last}</span>
+ <b>Zasedání</b><span>${mt.length?mt.map(m=>`<b style="color:var(--ink)">${m.date} ${m.approx?'~':''}${m.time}</b> (${dleft(m.iso)})${m.note?' – '+m.note:''}`).join('<br>'):c.next}</span>
+ <b>Inflace</b><span>${c.cpi_txt}</span><b>HDP</b><span>${c.gdp_txt}</span><b>Trh práce</b><span>${c.un_txt}</span><b>News</b><span>${c.news}</span>
+ <b>COT</b><span>${c.cot.interp} Δ 1T ${sg(fmt(c.cot.chg1))}, Δ 4T ${sg(fmt(c.cot.chg4))}, index 26T ${c.cot.idx26} / 3R ${c.cot.idx156} (k ${c.cot.date.split('-').reverse().join('. ')}).</span></div>
+ <div class="sc">${c.src.map(s=>`<a href="${s[1]}" target="_blank">${s[0]}</a>`).join(' · ')}</div></div>`}
+function extra(cs,sym){
+ const chg=D.changelog.filter(x=>cs.some(k=>x.includes(k))).slice(0,5);
+ const nxt=D.meet.filter(m=>cs.includes(m.cur))[0];
+ let h=`<h3 style="margin:16px 0 8px">Obě měny podrobně</h3><div class="cols">${cs.map(curDet).join('')}</div>`;
+ if(nxt||D.cotrel.length)h+=`<p class="mut" style="margin:10px 0 0">Nejbližší událost: ${nxt?`<b style="color:var(--ink)">${nxt.cb} ${nxt.date} ${nxt.time}</b> (${dleft(nxt.iso)})`:'–'}${D.cotrel.length?` · další COT ${D.cotrel[0].date} ve ${D.cotrel[0].time}`:''}</p>`;
+ if(chg.length)h+=`<h3 style="margin:16px 0 4px">Historie změn ve screeneru</h3><ul class="why">${chg.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ h+=`<p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px">${sym.length===6?`<a class="tbtn" style="text-decoration:none" href="https://www.myfxbook.com/community/outlook/${sym}" target="_blank">Sentiment Myfxbook ↗</a>`:''}<a class="tbtn" style="text-decoration:none" href="https://www.forexfactory.com/calendar" target="_blank">Kalendář Forex Factory ↗</a><a class="tbtn" style="text-decoration:none" href="${ROZ}#swing:${sym}" target="_blank">Red news, nedělní screening a zprávy v Trading rozcestníku ↗</a></p>`;
+ const W=WEB[sym];
+ h+=`<h3 style="margin:16px 0 8px">Čerstvé zprávy z webu</h3><div class="card" id="webBox"><div id="webOut" style="white-space:pre-wrap">${W?(W.err?`<span class="neg">${escX(W.err)}</span>`:escX(W.text)):'<span class="mut">Claude projde web a shrne, co se u páru stalo za poslední 2–3 dny a co ho čeká týden dopředu: red news (skutečnost vs. odhad, bullish/bearish), centrální banky a komentáře členů, COT a sentiment. Funguje jen ve stránce otevřené v Claudovi a čerpá z tvého limitu.</span>'}</div>
+ ${W&&W.src&&W.src.length?`<div class="sc">Zdroje: ${W.src.filter(s=>/^https:\/\//.test(s.url||'')).map(s=>`<a href="${escX(s.url)}" target="_blank" rel="noopener">${escX(s.title||s.url)}</a>`).join(' · ')}</div>`:''}
+ ${W&&W.at?`<p class="mut" style="font-size:12px;margin:6px 0 0">Dohledáno ${escX(W.at)} – shrnutí Clauda z webu, ne data screeneru.</p>`:''}
+ <p style="margin:10px 0 0"><button class="tbtn" type="button" id="webGo" data-s="${sym}">${W&&!W.err?'Dohledat znovu':'Dohledat na webu'}</button> <button class="tbtn" type="button" id="webStop" hidden>Zastavit</button></p></div>`;
+ return h}
+async function webAsk(sym){let sample=null;try{sample=await window.claude?.use?.('sample')}catch(e){}
+ const out=document.getElementById('webOut');
+ if(!sample){WEB[sym]={err:'Dohledání přes Clauda tu není k dispozici – otevři screener v Claudovi (ne staženou kopii).'};return run()}
+ const cs=sym.length===6?[sym.slice(0,3),sym.slice(3)]:[sym];
+ const ctx=cs.map(k=>`${k}: fundament ${C[k].fs}, COT ${C[k].cotscore}, sazba ${C[k].rate_txt}, další zasedání ${C[k].next}. ${C[k].news}`).join('\n');
+ const today=new Date().toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const prompt=`Dnes je ${today}. Jsi asistent forex swing tradera. Dohledej na webu (Reuters, Bloomberg, CNBC, FXStreet, ForexLive/investingLive, oficiální weby centrálních bank a statistických úřadů) a česky shrň, co se za poslední 2–3 dny stalo kolem ${sym.length===6?'páru '+cs.join('/'):'měny '+sym} a co ho čeká v příštích 7 dnech.
+Struktura (krátké odrážky, každá s datem):
+1. Cena a pohyb – kde je a proč (jen s datem).
+2. Red news – skutečnost vs. odhad a co to znamená pro každou měnu (bullish / bearish / neutrální).
+3. Centrální banky – rozhodnutí, hlasování, komentáře členů jménem, co trh oceňuje (FedWatch, OIS).
+4. Pozice a sentiment – COT, sentiment, jen čerstvé.
+5. Co sledovat – události příštích 7 dní s časem v SEČ, odhadem a minulou hodnotou.
+Používej jen zprávy z posledních 3 dnů a kontroluj rok; starší vynech. Když něco nenajdeš, napiš to. Žádná doporučení k nákupu/prodeji.
+Kontext z mého screeneru (může být o den starší):
+${ctx}`;
+ webCtl=new AbortController();const st=document.getElementById('webStop'),go=document.getElementById('webGo');if(st)st.hidden=false;if(go)go.disabled=true;if(out)out.textContent='Hledám a přemýšlím…';
+ try{const r=await sample(prompt,{webSearch:true,modelTier:'default',signal:webCtl.signal,onText:({text})=>{const o=document.getElementById('webOut');if(o)o.textContent=text}});
+  WEB[sym]={text:r.text,src:r.sources||[],at:new Date().toLocaleString('cs-CZ')}}
+ catch(e){if(e&&e.code==='cancelled'){if(e.text)WEB[sym]={text:e.text,src:[],at:'přerušeno'}}
+  else WEB[sym]={err:e&&e.code==='not_granted'?'Dotazy na Clauda jsi pro tuto stránku nepovolil.':e&&e.code==='rate_limited'?'Příliš mnoho dotazů – zkus to za chvíli.':'Dohledání se nepodařilo'+(e&&e.message?': '+e.message:'.')}}
+ webCtl=null;run()}
+res.addEventListener('click',e=>{const g=e.target.closest('#webGo');if(g&&!webCtl)webAsk(g.dataset.s);if(e.target.closest('#webStop'))webCtl?.abort()});
 function run(){
  const s=q.value.toUpperCase().replace(/[^A-Z]/g,'');
  if(!s){res.innerHTML='<p class="mut">Napiš 6 písmen páru (pořadí měn nevadí) nebo jen jednu měnu (3 písmena).</p>';return}
@@ -234,7 +281,7 @@ function run(){
  if(m.length===1)return showPair(m[0],false);
  const cur3=s.length===3&&C[s]?C[s]:null;
  res.innerHTML=(cur3?`<div class="card" style="margin-bottom:8px"><b>${s}</b> — fundament <span class="tag ${cur3.fbias}">${cur3.fbias} ${sg(cur3.fs)}</span> · COT <span class="tag ${cur3.cbias}">${cur3.cbias}</span> · ${cur3.cb} ${cur3.rate_txt}</div>`:'')+
-  `<div class="tw"><table><tbody>${m.sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(p=>`<tr style="cursor:pointer" data-p="${p.pair}"><td><b>${p.pair.slice(0,3)}/${p.pair.slice(3)}</b></td><td><span class="tag ${sigCls(p.sig)}">${p.sig}</span></td><td class="n ${cls(p.fd)}">F ${sg(p.fd)}</td><td class="n ${cls(p.cd)}">COT ${sg(p.cd)}</td><td class="mut">detail →</td></tr>`).join('')}</tbody></table></div>`;
+  `<div class="tw"><table><tbody>${m.sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(p=>`<tr style="cursor:pointer" data-p="${p.pair}"><td><b>${p.pair.slice(0,3)}/${p.pair.slice(3)}</b></td><td><span class="tag ${sigCls(p.sig)}">${p.sig}</span></td><td class="n ${cls(p.fd)}">F ${sg(p.fd)}</td><td class="n ${cls(p.cd)}">COT ${sg(p.cd)}</td><td class="mut">detail →</td></tr>`).join('')}</tbody></table></div>`+(cur3?`<div class="det" style="margin-top:10px">${extra([s],s)}</div>`:'');
  res.querySelectorAll('tr[data-p]').forEach(r=>r.onclick=()=>{q.value=r.dataset.p;run()});
 }
 q.addEventListener('input',run);
