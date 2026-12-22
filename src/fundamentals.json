@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21",
+ "asof": "2026-12-22",
  "currencies": {
   "USD": {
    "name": "Americký dolar",
@@ -157,7 +157,7 @@
    "cpi_txt": "2,3 % r/r (říjen, celostátně); jádro 2,2 %, core-core 2,2 %. Tokio listopad: jádro 2,9 % (nejvýš za 16 měs., konec dotací na energie), core-core 2,5 %",
    "gdp_txt": "Q3: −0,8 % anualizovaně, −0,2 % q/q (revize 8. 12., předběžně −0,1 %; slabší export −0,9 % q/q), investice firem +1,8 %, spotřeba −0,2 %",
    "un_txt": "2,4 % (září)",
-   "news": "BoJ 18. 12. zvýšila na 1,50 % (7–2, nejvýš za 31 let); další kroky podle vývoje, bez konkrétního termínu. Jen zisky po rozhodnutí vrátil, USD/JPY ~161,2–161,6 (čtvrtý týdenní pokles jenu), riziko intervence nad 160. Spekulanti snížili net long JPY na +4,8 tis. (k 16. 12., z +40,6 tis. 8. 12.).",
+   "news": "BoJ 18. 12. zvýšila na 1,50 % (7–2, nejvýš za 31 let), Ueda ale odmítl dát konkrétní tempo či termín dalšího zvýšení, takže jen zisky vrátil. 21. 12. byl jen nejslabší hlavní měnou, USD/JPY ~161,7–161,9; hedgeové fondy přidávají shorty na jenu, riziko intervence. Spekulanti net long JPY jen +4,8 tis. (k 16. 12.).",
    "s": {
     "rates": 1,
     "infl": 0,
@@ -383,6 +383,7 @@
   }
  },
  "changelog": [
+  "22. 12.: Bez nových dat, přepočítáno. 21. 12.: jen nejslabší (USD/JPY ~161,8, Ueda bez signálu tempa), AUD nejsilnější (+0,5 %), DXY ~106,2 těsně pod 21měsíčním maximem po osmém týdenním zisku. COT k 16. 12., 6 STRONG beze změny.",
   "21. 12.: Bez nových dat, přepočítáno. Pondělní otevření: USD/JPY ~161,7, EUR/USD ~1,068, AUD/USD ~0,646. COT stále k 16. 12., 6 STRONG párů beze změny.",
   "20. 12.: Bez nových dat, přepočítáno (víkend). USD/JPY ~161,4 u nejslabšího jenu od července; CBA vidí vysoké riziko intervence v příštích dnech. COT stále k 16. 12., 6 STRONG párů beze změny.",
   "19. 12.: Nový COT k 16. 12.: JPY net long dál dolů 14,8 → 4,8 tis., AUD znovu přidal shorty −79,0 → −88,5 tis., EUR −75,8 → −80,3 tis., CAD −122,0 → −126,1 tis., GBP −13,4 → −10,1 tis., USD beze změny +17,6 tis. USD: trh zvýšil sázky na lednový hike Fedu na ~86 %, dolar nejsilnější měnou týdne, libra nejslabší. Fundamentální skóre beze změny.",
@@ -396,26 +397,25 @@
   "11. 12.: USD – CPI za listopad 3,7 % r/r, jádro 2,9 % (dle odhadu); trh oceňuje ~80 % na další zvýšení Fedu v lednu, dolar +1 % na nové 21měsíční maximum. CHF – SNB ponechala 0 %, mírně opatrnější k inflaci, frank oslabil. Skóre ani biasy párů beze změny (9 STRONG). COT stále k 1. 12., nový report dnes ve 21:30.",
   "10. 12.: USD – Fed jednomyslně zvýšil na 4,00–4,25 %, dot plot ukazuje medián 4,625 % na konci 2027 (~2 další zvýšení); skóre USD beze změny (+4). CAD – BoC zvýšila na 2,75 %, ale vypustila narážku na další zvyšování („střed neutrálního pásma“) a CAD oslabil; news +1 → 0 (CAD celkem +2 → +1). USD/CAD z „Jen COT bullish“ na STRONG BULLISH (nově 9 STRONG párů). COT stále k 1. 12.",
   "9. 12.: NZD – RBNZ ve 2:00 zvýšila OCR o 25 bp na 3,00 % a signalizovala další zvýšení (projekce OCR Q4 2027 3,42 %); kiwi posílil. Skóre NZD: sazby −2 → −1, news −1 → 0 (celkem −6 → −4). AUD/NZD ztratil fundamentální bias (z „Fundament bullish“ na „Bez biasu“). Všech 8 STRONG párů zůstává, rozdíly u NZD párů se zúžily. COT stále k 1. 12.",
-  "8. 12.: AUD – RBA podle očekávání ponechala sazbu na 4,85 %, tentokrát jednomyslně; inflace podle RBA zůstane nad 3 % většinu 2027 (rizika nahoru), další zasedání v únoru. Skóre AUD beze změny. JPY – revize HDP Q3 na −0,8 % anualizovaně (z −0,1 %), skóre růstu už bylo −2, hike BoJ 18. 12. dál v ceně. COT stále k 1. 12. Žádný bias páru se nezměnil.",
-  "7. 12.: Bez nových dat, přepočítáno. COT stále k 1. 12. (ověřeno na CFTC, další report pá 11. 12. ve 21:30). Dolar v pondělí drží u ročních maxim před Fedem (v ceně ~95 % +25 bp, malá šance i na +50 bp), USD/JPY ~160,8. Zítra v 0:50 revize japonského HDP za Q3 a ve 4:30 RBA (konsenzus bank i ASX: pauza na 4,85 %). Žádné skóre měny ani bias páru se nezměnil."
+  "8. 12.: AUD – RBA podle očekávání ponechala sazbu na 4,85 %, tentokrát jednomyslně; inflace podle RBA zůstane nad 3 % většinu 2027 (rizika nahoru), další zasedání v únoru. Skóre AUD beze změny. JPY – revize HDP Q3 na −0,8 % anualizovaně (z −0,1 %), skóre růstu už bylo −2, hike BoJ 18. 12. dál v ceně. COT stále k 1. 12. Žádný bias páru se nezměnil."
  ],
- "summary": "Nová data přes víkend nevyšla, biasy jsou beze změny – STRONG zůstává 6 párů (long GBP/NZD, USD/CHF, USD/CAD, GBP/AUD; short NZD/USD, AUD/USD). Klíčový den týdne je středa 23. 12.: ve 14:30 americké PCE za listopad a HDP Q3 (třetí odhad), kanadské HDP a ve 21:30 COT. USD/JPY ~161,7 drží v napětí kvůli možné intervenci; ve čtvrtek a v pátek svátky.",
+ "summary": "Biasy beze změny – STRONG zůstává 6 párů (long GBP/NZD, USD/CHF, USD/CAD, GBP/AUD; short NZD/USD, AUD/USD). V pondělí byl jen nejslabší (USD/JPY ~161,8), AUD nejsilnější a dolar se drží u 21měsíčního maxima. Dnes v 8:00 finální britské HDP Q3 (čeká se potvrzení +0,7 %); hlavní data přijdou zítra ve 14:30 (americké PCE a HDP, kanadské HDP), ve 21:30 COT.",
  "risks": [
   {
    "title": "PCE a HDP USA st 23. 12. ve 14:30",
-   "text": "Odhad: PCE m/m 0,0 %, jádro +0,2 %, HDP Q3 4,3 % anualizovaně. 4 ze 6 STRONG párů stojí na USD (fund. +4, COT 67,5 % long) a trh oceňuje ~86 % na lednové zvýšení Fedu – měkké jádro PCE by dolar oslabilo."
+   "text": "Odhad: PCE m/m 0,0 %, jádro +0,2 %, HDP Q3 4,3 %. 4 ze 6 STRONG párů stojí na USD (fund. +4, COT 67,5 % long); dolar po osmi týdenních ziscích v řadě – měkké jádro PCE by mohlo vyvolat výběr zisků."
   },
   {
    "title": "Intervence Japonska",
-   "text": "USD/JPY ~161,7, nejslabší jen od července i po zvýšení BoJ na 1,50 %. Riziko intervence je v tenkém svátečním trhu vysoké; spekulanti net long JPY jen +4,8 tis. – prudký pohyb by zasáhl USD/JPY, NZD/JPY i AUD/JPY."
+   "text": "USD/JPY ~161,8 po holubičí tiskovce Uedy (bez tempa zvyšování). Fondy přidávají shorty na jenu, spekulanti net long JPY jen +4,8 tis. V tenkém svátečním trhu může intervence MF vyvolat prudký pokles USD/JPY i NZD/JPY a AUD/JPY."
   },
   {
-   "title": "GBP/AUD na hranici",
-   "text": "GBP fundamentální skóre +1 po držení BoE (5–4), GBP/AUD je STRONG s rozdílem jen +3. AUD/USD se odrazil z minima k ~0,646 a AUD spekulanti drží net short −88,5 tis. – krytí shortů by pár oslabilo."
+   "title": "AUD odraz vs. STRONG páry",
+   "text": "AUD byl v pondělí nejsilnější (+0,5 %, AUD/USD ~0,646 z minima 0,638). Spekulanti drží net short −88,5 tis.; jejich krytí by tlačilo proti STRONG párům AUD/USD (short) a GBP/AUD (long, rozdíl jen +3 na hranici)."
   },
   {
    "title": "Svátky a nízká likvidita",
-   "text": "Plné obchodování jen po–st; 24. 12. zkrácené, 25. 12. zavřeno. Tenký trh zvyšuje riziko prudkých pohybů a skluzů. COT 23. a 30. 12."
+   "text": "Plné obchodování jen dnes a zítra; 24. 12. zkrácené, 25. 12. zavřeno. Tenký trh zvyšuje riziko prudkých pohybů a skluzů. COT zítra a 30. 12."
   }
  ]
 }
