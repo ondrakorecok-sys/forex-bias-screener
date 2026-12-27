@@ -1,4 +1,4 @@
-# Usage: python3 build.py <site_dir>   -> reads fundamentals.json, calendar.json, cot_raw.json, template.html ; writes index.html + data.json
+# Usage: python3 build.py <site_dir>   -> reads fundamentals.json, calendar.json, cot_raw.json, template.html (+ volitelně prices.json) ; writes index.html, standalone.html + data.json
 import json, sys, os
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -40,6 +40,35 @@ for p in pairs:
     elif fb!='Neutral' and cb!='Neutral': sig='Konflikt'
     else: sig='Bez biasu'
     P.append(dict(pair=p,b=b,q=q,fd=fd,cd=cd,rd=round(C[b]['rate']-C[q]['rate'],3),rrd=round(C[b]['real']-C[q]['real'],2),fb=fb,cb=cb,sig=sig,total=fd+2*cd))
+# --- ceny z Tiingo (volitelné; prices.json plní prices.py) ---
+def ind(bars):
+    c=[b[4] for b in bars];h=[b[2] for b in bars];l=[b[3] for b in bars];n=len(c)
+    if n<60: return None
+    sma=lambda k,e=n:(sum(c[e-k:e])/k) if e>=k else None
+    tr=[h[0]-l[0]]+[max(h[i]-l[i],abs(h[i]-c[i-1]),abs(l[i]-c[i-1])) for i in range(1,n)]
+    atr=sum(tr[:14])/14
+    for x in tr[14:]: atr=(atr*13+x)/14  # Wilder
+    s50,s200,s50p=sma(50),sma(200),sma(50,n-10)
+    slope=(s50-s50p)/atr if atr else 0  # posun SMA50 za 10 dní v násobcích ATR
+    cl=c[-1]
+    if cl>s50 and (s200 is None or s50>s200) and slope>0: tr_='Up'
+    elif cl<s50 and (s200 is None or s50<s200) and slope<0: tr_='Down'
+    else: tr_='Range'
+    return dict(date=bars[-1][0],close=cl,sma50=s50,sma200=s200,slope=round(slope,2),trend=tr_,atr=atr,
+      atr_pct=round(100*atr/cl,2),chg20=round(100*(cl/c[-21]-1),2) if n>21 else None)
+PX={}
+pp=os.path.join(D,'prices.json')
+if os.path.exists(pp):
+    for k,v in json.load(open(pp)).items():
+        r=ind(v)
+        if r: PX[k]=r
+for x in P:
+    r=PX.get(x['pair'])
+    if r:
+        pip=0.01 if x['q']=='JPY' else 0.0001; dg=3 if x['q']=='JPY' else 5
+        x['px']=dict(date=r['date'],close=round(r['close'],dg),sma50=round(r['sma50'],dg),sma200=round(r['sma200'],dg) if r['sma200'] else None,
+          slope=r['slope'],trend=r['trend'],atr_pips=round(r['atr']/pip),atr_pct=r['atr_pct'],chg20=r['chg20'])
+px_asof=max((r['date'] for r in PX.values()),default=None)
 DN=['po','út','st','čt','pá','so','ne']
 def prg(d,tm,tz):
     dt=datetime.fromisoformat(f"{d}T{tm}").replace(tzinfo=ZoneInfo(tz)).astimezone(PRG)
@@ -55,11 +84,11 @@ ct,ctz=CAL['cot_release_time']; cotrel=[]
 for d in CAL['cot_releases']:
     dt=prg(d,ct,ctz)
     if dt>=now: cotrel.append(dict(date=f"{DN[dt.weekday()]} {dt.day}. {dt.month}.",time=dt.strftime('%H:%M'),days=(dt.date()-now.date()).days,iso=dt.isoformat()))
-out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+' SEČ',changelog=F.get('changelog',[]),summary=F.get('summary',''),risks=F.get('risks',[]))
+out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],px_asof=px_asof,built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+(' SELČ' if now.dst() else ' SEČ'),changelog=F.get('changelog',[]),summary=F.get('summary',''),risks=F.get('risks',[]))
 json.dump(out,open(os.path.join(D,'data.json'),'w'),ensure_ascii=False)
 t=open(os.path.join(D,'template.html')).read().replace('__DATA__',json.dumps(out,ensure_ascii=False))
 open(os.path.join(D,'index.html'),'w').write(t)
 open(os.path.join(D,'standalone.html'),'w').write('<!doctype html>\n<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+t.replace('<div class="wrap">','</head><body><div class="wrap">',1)+'\n</body></html>')
 for x in sorted(P,key=lambda x:-abs(x['total'])):
-    if x['sig'].startswith('STRONG'): print(x['pair'],x['sig'],x['fd'],x['cd'])
+    if x['sig'].startswith('STRONG'): print(x['pair'],x['sig'],x['fd'],x['cd'],x.get('px',{}).get('trend','–'))
 print('COT',{k:v['score'] for k,v in cot.items()},cot['USD']['date'])
