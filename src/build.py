@@ -1,4 +1,4 @@
-# Usage: python3 build.py <site_dir>   -> reads fundamentals.json, calendar.json, cot_raw.json, template.html (+ volitelně prices.json) ; writes index.html, standalone.html + data.json
+# Usage: python3 build.py <site_dir>   -> reads fundamentals.json, calendar.json, cot_raw.json, template.html (+ volitelně prices.json, seasonality.json) ; writes index.html, standalone.html + data.json
 import json, sys, os
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -68,6 +68,9 @@ for x in P:
         pip=0.01 if x['q']=='JPY' else 0.0001; dg=3 if x['q']=='JPY' else 5
         x['px']=dict(date=r['date'],close=round(r['close'],dg),sma50=round(r['sma50'],dg),sma200=round(r['sma200'],dg) if r['sma200'] else None,
           slope=r['slope'],trend=r['trend'],atr_pips=round(r['atr']/pip),atr_pct=r['atr_pct'],chg20=r['chg20'])
+# --- sezónnost z ECB (volitelná; seasonality.json plní seasonality.py) ---
+sp=os.path.join(D,'seasonality.json')
+SEAS=json.load(open(sp)) if os.path.exists(sp) else None
 px_asof=max((r['date'] for r in PX.values()),default=None)
 DN=['po','út','st','čt','pá','so','ne']
 def prg(d,tm,tz):
@@ -84,7 +87,7 @@ ct,ctz=CAL['cot_release_time']; cotrel=[]
 for d in CAL['cot_releases']:
     dt=prg(d,ct,ctz)
     if dt>=now: cotrel.append(dict(date=f"{DN[dt.weekday()]} {dt.day}. {dt.month}.",time=dt.strftime('%H:%M'),days=(dt.date()-now.date()).days,iso=dt.isoformat()))
-out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],px_asof=px_asof,built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+(' SELČ' if now.dst() else ' SEČ'),changelog=F.get('changelog',[]),summary=F.get('summary',''),risks=F.get('risks',[]))
+out=dict(C=C,P=P,meet=meet,cotrel=cotrel,asof=F['asof'],px_asof=px_asof,seas=SEAS,built_iso=now.isoformat(),built=now.strftime('%-d. %-m. %Y %H:%M')+(' SELČ' if now.dst() else ' SEČ'),changelog=F.get('changelog',[]),summary=F.get('summary',''),risks=F.get('risks',[]))
 json.dump(out,open(os.path.join(D,'data.json'),'w'),ensure_ascii=False)
 t=open(os.path.join(D,'template.html')).read().replace('__DATA__',json.dumps(out,ensure_ascii=False))
 open(os.path.join(D,'index.html'),'w').write(t)

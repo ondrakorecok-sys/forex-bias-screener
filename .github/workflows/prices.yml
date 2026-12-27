@@ -12,6 +12,7 @@ on:
       - "src/template.html"
       - "src/build.py"
       - "src/prices.py"
+      - "src/seasonality.py"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,8 @@ jobs:
         env:
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
         run: python3 src/prices.py src
+      - name: Sezónnost (ECB)
+        run: python3 src/seasonality.py src
       - name: Build
         env:
           TZ: Europe/Prague
@@ -45,6 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
           git add data.json index.html
+          [ -f src/seasonality.json ] && git add src/seasonality.json
           [ -f src/prices.json ] && git add src/prices.json
           if git diff --cached --quiet; then echo "Beze změn"; exit 0; fi
           git commit -m "Ceny Tiingo + build $(date +'%Y-%m-%d %H:%M')"
