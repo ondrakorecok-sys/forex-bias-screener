@@ -1,9 +1,10 @@
-# Stáhne celou historii COT (CFTC Legacy, Futures Only) pro 8 měn a uloží ji do outlook/cot_history.csv.
-# Stejný zdroj a stejné kontrakty jako živý COT v screeneru (src/template.html).
+# Stáhne celou historii COT (CFTC Legacy, Futures Only) pro 8 měn a 3 kovy a uloží ji do outlook/cot_history.csv.
+# Stejný zdroj jako živý COT v screeneru (src/template.html), navíc zlato, stříbro a platina.
 import csv, json, os, urllib.parse, urllib.request
 
 CODES = {"099741": "EUR", "098662": "USD", "096742": "GBP", "097741": "JPY",
-         "092741": "CHF", "090741": "CAD", "232741": "AUD", "112741": "NZD"}
+         "092741": "CHF", "090741": "CAD", "232741": "AUD", "112741": "NZD",
+         "088691": "XAU", "084691": "XAG", "076651": "XPT"}
 F = ["report_date_as_yyyy_mm_dd", "cftc_contract_market_code", "open_interest_all",
      "noncomm_positions_long_all", "noncomm_positions_short_all",
      "comm_positions_long_all", "comm_positions_short_all",
