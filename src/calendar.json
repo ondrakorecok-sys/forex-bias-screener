@@ -207,6 +207,15 @@
    "Australia/Sydney",
    false,
    ""
+  ],
+  [
+   "SNB",
+   "CHF",
+   "2027-06-24",
+   "09:30",
+   "Europe/Zurich",
+   true,
+   "Termín z kalendáře SNB (březen 18. 3., červen 24. 6., září 23. 9., prosinec 16. 12. 2027)"
   ]
  ],
  "cot_releases": [
